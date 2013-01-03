@@ -9,7 +9,7 @@
 
 <h2 id="deps">Dependencies</h2>
 <h3 id="mavenusers">Maven users</h3>
-No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Extensions project is available in the Maven Central repository. The last released version can be determined by [searching in the Maven Central repository](http://search.maven.org/#search|ga|1|primefaces-extensions). Add this dependency to your pom.xml.
+No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Extensions project is available in the Maven Central repository. The last released version can be determined by [searching in the Maven Central repository](http://search.maven.org/#search|ga|1|primefaces-extensions). Add this dependency to your `pom.xml`.
 ```xml
 <dependencies>
     ...    
@@ -23,7 +23,7 @@ No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Exten
 ```
 Dependency to the PrimeFaces is defined as a transitive dependency, so that there isn't need to include it explicitly. But make sure that you have the PrimeFaces repository in your pom.xml as described [here](http://www.primefaces.org/downloads.html). This is necessary because PrimeFaces' JAR file is not available in the Maven central repository.
 
-It is also possible to exclude the transitive dependency to the PrimeFaces core project and use another version than version defined by this transitive dependency. This can be done with dependencyManagement tag. Example:
+It is also possible to exclude the transitive dependency to the PrimeFaces core project and use another version than version defined by this transitive dependency. This can be done with `dependencyManagement` tag. Example:
 ```xml
 <dependencyManagement>
     ...    
@@ -75,7 +75,7 @@ mvn install
 ```
 Maven 2 users can do this directly without a preparatory installation of the master-pom.
 
-Showcase is located in <project root>/samples/showcase. It's prepared to run with Jetty 8 server. To run it with JSF Mojarra implementation, go to the <project root>/samples/showcase and type in the console / terminal window
+Showcase is located in `<project root>/samples/showcase`. It's prepared to run with Jetty 8 server. To run it with JSF Mojarra implementation, go to the <project root>/samples/showcase and type in the console / terminal window
 ```
 mvn jetty:run
 ```
@@ -87,7 +87,7 @@ This starts Jetty server and the showcase is available under the following URL i
 ```
 http://localhost:8080/primeext-showcase/
 ```
-Jetty will continue to run until you stop it with a <Ctrl+C> in the console / terminal window where it is running.
+Jetty will continue to run until you stop it with a `<Ctrl+C>` in the console / terminal window where it is running.
 <h2 id="facelets">Using in facelets</h2>
 Add the following namespace to your facelets pages.
 ```
@@ -128,14 +128,14 @@ You are done. You can use PrimeFaces Extensions as follows:
 ```
 <h2 id="config">Configuration</h2>
 <h3 id="resource_comp">Compressed vs. uncompressed resources</h3>
-Resources (CSS, JavaScript files) in the delivered JAR files are compressed and uncompressed. PrimeFaces Extensions streams down compressed resources for the JSF ProjectStage "Production" and it streams down uncompressed resources for the ProjectStage "Development". This allows to debug resources and report issues more efficient. JSF ProjectStage can be configured in web.xml by context parameter javax.faces.PROJECT_STAGE. It's also possible to use compressed resources with the ProjectStage "Development". In this case you need to have a special configuration parameter in web.xml.
+Resources (CSS, JavaScript files) in the delivered JAR files are compressed and uncompressed. PrimeFaces Extensions streams down compressed resources for the JSF ProjectStage "Production" and it streams down uncompressed resources for the ProjectStage "Development". This allows to debug resources and report issues more efficient. JSF ProjectStage can be configured in `web.xml` by context parameter `javax.faces.PROJECT_STAGE`. It's also possible to use compressed resources with the ProjectStage "Development". In this case you need to have a special configuration parameter in `web.xml`.
 ```
 <context-param>
     <param-name>org.primefaces.extensions.DELIVER_UNCOMPRESSED_RESOURCES</param-name>
     <param-value>false</param-value>
 </context-param>
 ```
-Default value of the parameter org.primefaces.extensions.DELIVER_UNCOMPRESSED_RESOURCES is true.
+Default value of the parameter `org.primefaces.extensions.DELIVER_UNCOMPRESSED_RESOURCES` is `true`.
 <h3 id="resource_urls">Appending current version to resource URLs</h3>
 PrimeFaces removed their resource handling since the 3.3 version. That means, no version number is appended to PrimeFaces resource URLs. If you set the following parameter to true, the current version will be appended to all resource URLs.
 ```
@@ -144,4 +144,4 @@ PrimeFaces removed their resource handling since the 3.3 version. That means, no
     <param-value>true</param-value>
 </context-param>
 ```
-This feature allows to prevent resource caching in browser across different library versions. Default value of the parameter org.primefaces.extensions.WRAP_PRIME_FACES_RESOURCES is false.
+This feature allows to prevent resource caching in browser across different library versions. Default value of the parameter `org.primefaces.extensions.WRAP_PRIME_FACES_RESOURCES` is false.

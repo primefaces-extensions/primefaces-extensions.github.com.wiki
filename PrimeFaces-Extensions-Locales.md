@@ -1,7 +1,7 @@
 * [General concept and using](#general)
 * [TimePicker component](#timepicker)
 
-<h2 id="#general">General concept and using</h2>
+<h2 id="general">General concept and using</h2>
 Components like TimePicker uses a shared I18N text to display localized labels. PrimeFaces Extensions only provides English translations. Pack desired locales with corresponding text into a JavaScript file and add it to your application to support more locales for components that can be localized. Example for file content with German and Russian text:
 ```
 PrimeFacesExt.locales.TimePicker['de'] = {
@@ -25,7 +25,7 @@ PrimeFacesExt.locales.TimePicker['de_DE'] = PrimeFacesExt.locales.TimePicker['de
 PrimeFacesExt.locales.TimePicker['de_CH'] = PrimeFacesExt.locales.TimePicker['de'];
 ```
 Following locales with corresponding text are defined currently. Please create an issue ticket and provide localized text if you want to share more locales with community. Thanks!
-<h2 id="#timepicker">TimePicker component</h2>
+<h2 id="timepicker">TimePicker component</h2>
 * English
 ```
 PrimeFacesExt.locales.TimePicker['en'] = {

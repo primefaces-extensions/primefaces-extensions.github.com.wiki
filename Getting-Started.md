@@ -1,9 +1,8 @@
-Please migrate from http://code.google.com/p/primefaces-extensions/wiki/GettingStarted
 * [Dependencies](#deps)
  * [Maven users](#mavenusers)
  * [Other users](#otherusers)
 * [Build from source](#buildsource)
-* [Using facelets](#facelets)
+* [Using in facelets](#facelets)
 * [Configuration](#config)
  * [Compressed vs. uncompressed resources](#resource_comp)
  * [Appending current version to resource URLs](#resource_urls)
@@ -70,7 +69,79 @@ Such resources are placed in separate JAR files because they are really big and 
 * Add the last JAR file for CodeMirror if you need from the [Maven Central repository](http://search.maven.org/#search|ga|1|primefaces-extensions) (optional).
 
 <h2 id="buildsource">Build from source</h2>
-<h2 id="facelets">Using facelets</h2>
+Check out the project from source in SVN. Follow checkout instructions. All sub-projects will be checked out at once. Maven 3 users should build master-pom at first (in the master-pom sub-folder). It's necessary by reason of a well-known bug in Maven 3 with relative paths and multi-projects. After that all sub-projects can be compiled and installed into local repository. Open your console / terminal window, go to the project root folder and type the following command
+```
+mvn install
+```
+Maven 2 users can do this directly without a preparatory installation of the master-pom.
+
+Showcase is located in <project root>/samples/showcase. It's prepared to run with Jetty 8 server. To run it with JSF Mojarra implementation, go to the <project root>/samples/showcase and type in the console / terminal window
+```
+mvn jetty:run
+```
+To run it with JSF MyFaces implementation, type
+```
+mvn jetty:run -Pmyfaces
+```
+This starts Jetty server and the showcase is available under the following URL in a web browser:
+```
+http://localhost:8080/primeext-showcase/
+```
+Jetty will continue to run until you stop it with a <Ctrl+C> in the console / terminal window where it is running.
+<h2 id="facelets">Using in facelets</h2>
+Add the following namespace to your facelets pages.
+```
+xmlns:pe="http://primefaces.org/ui/extensions"
+```
+You are done. You can use PrimeFaces Extensions as follows:
+```
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="http://java.sun.com/jsf/core"
+      xmlns:h="http://java.sun.com/jsf/html"
+      xmlns:ui="http://java.sun.com/jsf/facelets"
+      xmlns:pe="http://primefaces.org/ui/extensions">
+<f:view contentType="text/html" locale="en">
+    <pe:head title="PrimeFaces Extensions - ShowCase" shortcutIcon="#{request.contextPath}/favicon.ico">
+        <f:facet name="first">
+            <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+            <meta http-equiv="pragma" content="no-cache"/>
+            <meta http-equiv="cache-control" content="no-cache"/>
+            <meta http-equiv="expires" content="0"/>
+        </f:facet>
+    </pe:head>
+    <h:body>
+        <pe:layout id="fpl" widgetVar="layoutWidget" options="#{layoutController.layoutOptions}">
+            <pe:layoutPane position="north">
+                <ui:insert name="header"/>
+            </pe:layoutPane>
+            <h:form id="mainForm" prependId="false">
+                <ui:insert name="center"/>
+                <pe:layoutPane position="south">
+                    <ui:insert name="footer"/>
+                </pe:layoutPane>
+            </h:form>
+        </pe:layout>
+    </h:body>
+</f:view>
+</html>
+```
 <h2 id="config">Configuration</h2>
 <h3 id="resource_comp">Compressed vs. uncompressed resources</h3>
+Resources (CSS, JavaScript files) in the delivered JAR files are compressed and uncompressed. PrimeFaces Extensions streams down compressed resources for the JSF ProjectStage "Production" and it streams down uncompressed resources for the ProjectStage "Development". This allows to debug resources and report issues more efficient. JSF ProjectStage can be configured in web.xml by context parameter javax.faces.PROJECT_STAGE. It's also possible to use compressed resources with the ProjectStage "Development". In this case you need to have a special configuration parameter in web.xml.
+```
+<context-param>
+    <param-name>org.primefaces.extensions.DELIVER_UNCOMPRESSED_RESOURCES</param-name>
+    <param-value>false</param-value>
+</context-param>
+```
+Default value of the parameter org.primefaces.extensions.DELIVER_UNCOMPRESSED_RESOURCES is true.
 <h3 id="resource_urls">Appending current version to resource URLs</h3>
+PrimeFaces removed their resource handling since the 3.3 version. That means, no version number is appended to PrimeFaces resource URLs. If you set the following parameter to true, the current version will be appended to all resource URLs.
+```
+<context-param>
+    <param-name>org.primefaces.extensions.WRAP_PRIME_FACES_RESOURCES</param-name>
+    <param-value>true</param-value>
+</context-param>
+```
+This feature allows to prevent resource caching in browser across different library versions. Default value of the parameter org.primefaces.extensions.WRAP_PRIME_FACES_RESOURCES is false.

@@ -2,6 +2,8 @@
  * [Maven users](#mavenusers)
  * [Other users](#otherusers)
 * [Build from source](#buildsource)
+ * [Prerequisites](#prerequisites)
+ * [Clone and run it](#cloneandrun)
 * [Using in facelets](#facelets)
 * [Configuration](#config)
  * [Compressed vs. uncompressed resources](#resource_comp)
@@ -69,13 +71,26 @@ Such resources are placed in separate JAR files because they are really big and 
 * Add the last JAR file for CodeMirror if you need from the [Maven Central repository](http://search.maven.org/#search|ga|1|primefaces-extensions) (optional).
 
 <h2 id="buildsource">Build from source</h2>
-Check out the project from source in SVN. Follow checkout instructions. All sub-projects will be checked out at once. Maven 3 users should build master-pom at first (in the master-pom sub-folder). It's necessary by reason of a well-known bug in Maven 3 with relative paths and multi-projects. After that all sub-projects can be compiled and installed into local repository. Open your console / terminal window, go to the project root folder and type the following command
+<h3 id="prerequisites">Prerequisites</h3>
+* Install Git as described in the [Pro Git book](http://git-scm.com/book/en/Getting-Started-Installing-Git).
+* Install [Maven 2 or 3](http://maven.apache.org/) if you don't have it as this project is a Maven based project.
+
+<h3 id="cloneandrun">Clone and run it</h3>
+All available repositories with sub-projects are listed [on the start page](https://github.com/primefaces-extensions). Open your console / terminal window and clone one or many repositories you need with
+```
+git clone git://github.com/primefaces-extensions/master-pom.git
+git clone git://github.com/primefaces-extensions/core.git
+git clone git://github.com/primefaces-extensions/resources-ckeditor.git
+git clone git://github.com/primefaces-extensions/resources-codemirror.git
+git clone git://github.com/primefaces-extensions/showcase.git
+```
+Maven 3 users should build master-pom at first (in the master-pom sub-folder). It's necessary by reason of a well-known bug in Maven 3 with relative paths and multi-projects. After that all sub-projects can be compiled and installed into local repository. Open your console / terminal window, go to the root folder of the project you need and type the following command
 ```
 mvn install
 ```
 Maven 2 users can do this directly without a preparatory installation of the master-pom.
 
-Showcase is located in `<project root>/samples/showcase`. It's prepared to run with Jetty 8 server. To run it with JSF Mojarra implementation, go to the <project root>/samples/showcase and type in the console / terminal window
+Showcase is prepared to run with Jetty 8 server. To run it with JSF Mojarra implementation, go to the cloned showcase project and type in the console / terminal window
 ```
 mvn jetty:run
 ```

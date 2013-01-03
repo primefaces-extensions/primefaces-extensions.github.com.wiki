@@ -126,11 +126,11 @@ You are done. You can use PrimeFaces Extensions as follows:
         </f:facet>
     </pe:head>
     <h:body>
-        <pe:layout id="fpl" widgetVar="layoutWidget" options="#{layoutController.layoutOptions}">
+        <pe:layout options="#{layoutController.layoutOptions}">
             <pe:layoutPane position="north">
                 <ui:insert name="header"/>
             </pe:layoutPane>
-            <h:form id="mainForm" prependId="false">
+            <h:form>
                 <ui:insert name="center"/>
                 <pe:layoutPane position="south">
                     <ui:insert name="footer"/>

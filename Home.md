@@ -1,0 +1,1 @@
+Welcome to the primefaces-extensions.github.com wiki!

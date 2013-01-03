@@ -39,72 +39,72 @@
  * Built on top of PrimeFaces 3.3.1
  * Fixed KeyFilter's "copy & paste" issue (issue 146)
  * Added f:ajax / p:ajax support for MasterDetail (issue 149)
- * Removed implicitly adding of !MasterDetail Id to "process" attribute
- * Fixed !AjaxExceptionHandler for !MyFaces when exception occurs in rendering phase
- * Fixed !NullPointerException in !AjaxExceptionHandler (issue 193)
- * Fixed drag & drop problem with exception dialog in !AjaxExceptionHandler (issue 194)
- * Fixed JS error in !ImageAreaSelect for IE8 (issue 196)
+ * Removed implicitly adding of MasterDetail Id to "process" attribute
+ * Fixed AjaxExceptionHandler for MyFaces when exception occurs in rendering phase
+ * Fixed NullPointerException in AjaxExceptionHandler (issue 193)
+ * Fixed drag & drop problem with exception dialog in AjaxExceptionHandler (issue 194)
+ * Fixed JS error in ImageAreaSelect for IE8 (issue 196)
  * Renamed pe:resetEditableValues to pe:resetInput (issue 192)
- * Fixed resetting of editable inputs in !MasterDetail (issue 200)
- * Implemented new feature in !MasterDetail with disabled breadcrumb items (issue 201)
-* **10.06.2012 Release 0.5.0, !PrimeFaces Extensions.**
- * Built on top of !PrimeFaces 3.3 with all new features
- * Added new component !AjaxErrorHandler
- * Added new component !BlockPanel
- * Added new component !DynaForm
- * Added new component !ImportConstants
- * Added f:ajax / p:ajax support for !ResetEditableValues (issue 93)
- * Enhanced support of method parameters for !RemoteCommand (issue 125)
- * Improved / extended !InputNumber (issue 167, issue 168, issue 181, issue 188, issue 190)
- * Better !TimePicker disabling (issue 161)
+ * Fixed resetting of editable inputs in MasterDetail (issue 200)
+ * Implemented new feature in MasterDetail with disabled breadcrumb items (issue 201)
+* **10.06.2012 Release 0.5.0, PrimeFaces Extensions.**
+ * Built on top of PrimeFaces 3.3 with all new features
+ * Added new component AjaxErrorHandler
+ * Added new component BlockPanel
+ * Added new component DynaForm
+ * Added new component ImportConstants
+ * Added f:ajax / p:ajax support for ResetEditableValues (issue 93)
+ * Enhanced support of method parameters for RemoteCommand (issue 125)
+ * Improved / extended InputNumber (issue 167, issue 168, issue 181, issue 188, issue 190)
+ * Better TimePicker disabling (issue 161)
  * Fixed hideEffectLenght in Tooltip (issue 187)
- * Better resource handling, new config. parameter (see updated [http://code.google.com/p/primefaces-extensions/wiki/GettingStarted Getting Started])
+ * Better resource handling, new config. parameter (see updated Getting Started)
  * Promoted and moved RequiredLabel functionality to PrimeFaces core. 
 * **13.04.2012 Release 0.5, Resources Optimizer Maven plugin.**
  * Updated dependencies: Google Closure Compiler `r1810` and YUI Compressor `2.4.7`.
  * Added new feature: conversion to data URIs for images in CSS files (issue 141).
  * More accurate and better statistic output.
 * **16.03.2012 Release 0.4.0, PrimeFaces Extensions.**
- * Built on top of !PrimeFaces 3.2 with the new widget architecture
+ * Built on top of PrimeFaces 3.2 with the new widget architecture
  * Changed style class prefix to unique "pe-" (issue 122)
  * Added client-side API to Layout component (issue 111)
  * Added new feature: global limited Tooltip (issue 128)
- * Provided completeMethod for !CodeMirror (issue 132)
- * Added missing ajax attributes to !CodeMirror (issue 133)
- * Added escape feature to !CodeMirror (issue 138)
+ * Provided completeMethod for CodeMirror (issue 132)
+ * Added missing ajax attributes to CodeMirror (issue 133)
+ * Added escape feature to CodeMirror (issue 138)
  * Fixed exception in Tooltip with resource bundles (issue 131)
- * Added new component !RequiredLabel
- * Added new component !InputNumber
+ * Added new component RequiredLabel
+ * Added new component InputNumber
  * Removed Growl / Message(s) from the showcase.
   * Their extensions will be available in the [http://code.google.com/p/primefaces/issues/detail?id=3553 future PF releases]. The code is still in SVN.
-* **02.03.2012 Release 0.3.0, !PrimeFaces Extensions.**
+* **02.03.2012 Release 0.3.0, PrimeFaces Extensions.**
  * Built on top of PrimeFaces 3.1.1
  * Improved the showcase, deployed for Mojarra and MyFaces now.
  * Added internationalisation page
  * Bugfixes for existing components
- * Added new component !CodeMirror
- * Added new component !TimePicker
+ * Added new component CodeMirror
+ * Added new component TimePicker
  * Added new component Timeline
- * Added new component !TriStateCheckbox
- * Added new component !TriStateManyCheckbox
+ * Added new component TriStateCheckbox
+ * Added new component TriStateManyCheckbox
 * **03.02.2012 Release 0.4, Resources Optimizer Maven plugin.**
  * Fixed issue 97.
-* **23.01.2012 Release 0.2.0, !PrimeFaces Extensions (new and enhanced components).**
+* **23.01.2012 Release 0.2.0, PrimeFaces Extensions (new and enhanced components).**
  * Implemented a new showcase.
- * Added !JavascriptBehavior as Client Behavior.
- * Added !JsonConverter as JSF Converter.
- * Added !LocaleConverter as JSF Converter.
- * Added !AjaxStatus component.
+ * Added JavascriptBehavior as Client Behavior.
+ * Added JsonConverter as JSF Converter.
+ * Added LocaleConverter as JSF Converter.
+ * Added AjaxStatus component.
  * Added BlockUI component.
  * Added CKEditor component.
  * Added Growl component.
- * Added !KeyFilter component.
+ * Added KeyFilter component.
  * Added Layout component.
- * Added !MasterDetail component.
+ * Added MasterDetail component.
  * Added Message(s) components.
  * Added Paginator component.
- * Added !RemoteCommand component.
- * Added !ResetEditableValues component.
+ * Added RemoteCommand component.
+ * Added ResetEditableValues component.
  * Added Tooltip component.
 * **01.01.2012 Release 0.3, Resources Optimizer Maven plugin.**
  * Fixed issue 79.
@@ -112,5 +112,5 @@
  * Added a possibility to have more than one {{{aggregation}}} tag inside of {{{configuration}}} or one {{{ResourcesSet}}} tag.
  * Updated dependency for Google Closure Compiler to the revision {{{r1592}}}.
 * **26.10.2011 First release 0.1 for the Resources Optimizer Maven plugin.**
-* **26.10.2011 First release 0.1.0 for the !PrimeFaces Extensions.**
-  * It consists of two components: !ImageAreaSelect and !ImageRotateAndResize.
+* **26.10.2011 First release 0.1.0 for the PrimeFaces Extensions.**
+  * It consists of two components: ImageAreaSelect and ImageRotateAndResize.

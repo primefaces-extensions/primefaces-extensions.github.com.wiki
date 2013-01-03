@@ -84,13 +84,13 @@ git clone git://github.com/primefaces-extensions/resources-ckeditor.git
 git clone git://github.com/primefaces-extensions/resources-codemirror.git
 git clone git://github.com/primefaces-extensions/showcase.git
 ```
-Maven 3 users should build master-pom at first (in the master-pom sub-folder). It's necessary by reason of a well-known bug in Maven 3 with relative paths and multi-projects. After that all sub-projects can be compiled and installed into local repository. Open your console / terminal window, go to the root folder of the project you need and type the following command
+Maven 3 users should build master-pom at first (in the `master-pom` folder). It's necessary by reason of a well-known bug in Maven 3 with relative paths and multi-projects. After that all sub-projects can be compiled and installed into local repository. Open your console / terminal window, go to the root folder of a project you need and type the following command
 ```
 mvn install
 ```
 Maven 2 users can do this directly without a preparatory installation of the master-pom.
 
-Showcase is prepared to run with Jetty 8 server. To run it with JSF Mojarra implementation, go to the cloned showcase project and type in the console / terminal window
+Showcase is prepared to run with Jetty 8 server. To run it with JSF Mojarra implementation, go to the cloned showcase project (in the `showcase` folder) and type in the console / terminal window
 ```
 mvn jetty:run
 ```

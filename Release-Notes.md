@@ -76,7 +76,6 @@
  * Added new component RequiredLabel
  * Added new component InputNumber
  * Removed Growl / Message(s) from the showcase.
-  * Their extensions will be available in the [http://code.google.com/p/primefaces/issues/detail?id=3553 future PF releases]. The code is still in SVN.
 * **02.03.2012 Release 0.3.0, PrimeFaces Extensions.**
  * Built on top of PrimeFaces 3.1.1
  * Improved the showcase, deployed for Mojarra and MyFaces now.
@@ -109,8 +108,8 @@
 * **01.01.2012 Release 0.3, Resources Optimizer Maven plugin.**
  * Fixed issue 79.
 * **04.12.2011 Release 0.2, Resources Optimizer Maven plugin.**
- * Added a possibility to have more than one {{{aggregation}}} tag inside of {{{configuration}}} or one {{{ResourcesSet}}} tag.
- * Updated dependency for Google Closure Compiler to the revision {{{r1592}}}.
+ * Added a possibility to have more than one `aggregation` tag inside of `configuration` or one `ResourcesSet` tag.
+ * Updated dependency for Google Closure Compiler to the revision `r1592`.
 * **26.10.2011 First release 0.1 for the Resources Optimizer Maven plugin.**
 * **26.10.2011 First release 0.1.0 for the PrimeFaces Extensions.**
   * It consists of two components: ImageAreaSelect and ImageRotateAndResize.

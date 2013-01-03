@@ -9,7 +9,7 @@
 
 <h2 id="deps">Dependencies</h2>
 <h3 id="mavenusers">Maven users</h3>
-No extra repositories are needed to be configured in pom.xml. PrimeFaces Extensions project is available in the Maven Central repository. The last released version can be determined by [searching in the Maven Central repository](http://search.maven.org/#search|ga|1|primefaces-extensions). Add this dependency to your pom.xml.
+No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Extensions project is available in the Maven Central repository. The last released version can be determined by [searching in the Maven Central repository](http://search.maven.org/#search|ga|1|primefaces-extensions). Add this dependency to your pom.xml.
 ```xml
 <dependencies>
     ...    

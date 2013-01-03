@@ -5,6 +5,6 @@ PrimeFaces Extensions is not only a component set, converters and client behavio
 PrimeFaces Extensions is an open source project licensed under Apache License V2. You can use it completely free in open source or commercial projects following the terms of the license.
 ## Resources
 * [Getting Started](https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/Getting-Started)
+* [Release Notes](https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/Release-Notes)
 * [Maven plugin for web resource optimization](https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/Maven-plugin-for-web-resource-optimization)
 * [PrimeFaces Extensions Locales](https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/PrimeFaces-Extensions-Locales)
-* [Release Notes](https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/Release-Notes)

@@ -10,4 +10,4 @@ PrimeFaces Extensions is an open source project licensed under Apache License V2
 * [Release Notes](https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/Release-Notes)
 * [PrimeFaces Extensions Locales](https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/PrimeFaces-Extensions-Locales)
 * [Maven plugin for web resource optimization](https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/Maven-plugin-for-web-resource-optimization)
-* [Last Jenkins builds](https://buildhive.cloudbees.com/job/primefaces-extensions/).
+* [Last Jenkins builds](https://buildhive.cloudbees.com/job/primefaces-extensions/)

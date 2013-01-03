@@ -1,0 +1,1 @@
+Please migrate from http://code.google.com/p/primefaces-extensions/wiki/GettingStartedClosureCompiler

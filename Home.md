@@ -2,7 +2,7 @@
 
 PrimeFaces Extensions is not only a component set, converters and client behaviors. It also consist of useful Maven plugins and various Add-ons simplifying Web and especially JSF development.
 
-PrimeFaces Extensions is an open source project licensed under Apache License V2. 
+PrimeFaces Extensions is an open source project licensed under Apache License V2.  
 Resources for CKEditor are licensed under GPL, LPGL and MPL.
 
 ## Resources

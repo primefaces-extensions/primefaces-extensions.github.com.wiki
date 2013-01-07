@@ -12,4 +12,4 @@ Resources for CKEditor are licensed under GPL, LPGL and MPL.
 * [Release Notes](https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/Release-Notes)
 * [PrimeFaces Extensions Locales](https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/PrimeFaces-Extensions-Locales)
 * [Maven plugin for web resource optimization](https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/Maven-plugin-for-web-resource-optimization)
-* [Daily Jenkins builds](https://oss.sonatype.org/content/repositories/snapshots/org/primefaces/extensions/)
+* [Daily Jenkins builds](https://oss.sonatype.org/content/groups/public/org/primefaces/extensions/)

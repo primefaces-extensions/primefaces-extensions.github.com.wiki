@@ -70,6 +70,19 @@ Such resources are placed in separate JAR files because they are really big and 
 * Add the last JAR file for CKEditor if you need from the [Maven Central repository](http://search.maven.org/#search|ga|1|primefaces-extensions) (optional).
 * Add the last JAR file for CodeMirror if you need from the [Maven Central repository](http://search.maven.org/#search|ga|1|primefaces-extensions) (optional).
 
+New snapshots and releases are uploaded to the [public Sonatype's repository](https://oss.sonatype.org/content/groups/public/org/primefaces/extensions/) so that everybody can download them from there. Maven users should configure this repository in a project's ```pom.xml``` to be able to use SNAPSHOTs.
+```
+<repositories>
+  <repository>
+    <id>sonatype-oss-public</id>
+    <url>https://oss.sonatype.org/content/groups/public/</url>
+    <snapshots>
+      <enabled>true</enabled>
+    </snapshots>
+  </repository>
+</repositories>
+```
+
 <h2 id="buildsource">Build from source</h2>
 <h3 id="prerequisites">Prerequisites</h3>
 * Install Git as described in the [Pro Git book](http://git-scm.com/book/en/Getting-Started-Installing-Git).

@@ -84,7 +84,7 @@ git clone git://github.com/primefaces-extensions/resources-ckeditor.git
 git clone git://github.com/primefaces-extensions/resources-codemirror.git
 git clone git://github.com/primefaces-extensions/showcase.git
 ```
-The master-pom (in the `master-pom` folder) should be built at first because it contains all required dependencies across all sub-projects. After that every sub-project can be compiled and installed into local repository. Open your console / terminal window, go to the root folder of a project you need and type the following command
+The master-pom (in the `master-pom` folder) should be built at first because it contains required dependencies across all sub-projects. After that every sub-project can be compiled and installed into local repository. Open your console / terminal window, go to the root folder of a project you need and type the following command
 ```
 mvn install
 ```

@@ -1,3 +1,6 @@
+* **03.02.2013 Release 0.6.3, PrimeFaces Extensions.**
+ * Maintenance release.
+ * [Fixed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?page=1&sort=created&state=closed).
 * **16.12.2012 Release 0.6.2, PrimeFaces Extensions.**
  * Maintenance release.
  * [Fixed issues](http://code.google.com/p/primefaces-extensions/issues/list?can=1&q=label%3ATargetVersion-0.6.2).

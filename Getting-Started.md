@@ -18,7 +18,7 @@ No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Exten
     <dependency>
         <groupId>org.primefaces.extensions</groupId>
         <artifactId>primefaces-extensions</artifactId>
-        <version>0.6.2</version>
+        <version>0.6.3</version>
     </dependency>
     ...
 </dependencies>
@@ -32,12 +32,12 @@ It is also possible to exclude the transitive dependency to the PrimeFaces core 
     <dependency>
         <groupId>org.primefaces.extensions</groupId>
         <artifactId>primefaces-extensions</artifactId>
-        <version>0.6.2</version>
+        <version>0.6.3</version>
     </dependency>
     <dependency>
         <groupId>org.primefaces</groupId>
         <artifactId>primefaces</artifactId>
-        <version>3.4.2</version>
+        <version>3.5</version>
     </dependency>
     ...
 </dependencyManagement>
@@ -51,16 +51,29 @@ If you plan to use CKEditor or CodeMirror components, add necessary dependencies
 <dependency>
     <groupId>org.primefaces.extensions</groupId>
     <artifactId>resources-ckeditor</artifactId>
-    <version>0.6.2</version>
+    <version>0.6.3</version>
 </dependency>
 
 <dependency>
     <groupId>org.primefaces.extensions</groupId>
     <artifactId>resources-codemirror</artifactId>
-    <version>0.6.2</version>
+    <version>0.6.3</version>
 </dependency>
 ```
 Such resources are placed in separate JAR files because they are really big and optional. We have decided to keep the core JAR file for PrimeFaces Extensions lightweight.
+For the Exporter component, the following additional dependencies are required.  
+```xml
+<dependency>
+    <groupId>com.lowagie</groupId>
+    <artifactId>itext</artifactId>
+    <version>2.1.7</version>
+</dependency>
+<dependency>
+    <groupId>org.apache.poi</groupId>
+    <artifactId>poi</artifactId>
+    <version>3.7</version>
+</dependency>
+```
 
 <h3 id="otherusers">Other users</h3>
 * Add current PrimeFaces JAR file to your project from this [download section](http://www.primefaces.org/downloads.html).
@@ -69,6 +82,7 @@ Such resources are placed in separate JAR files because they are really big and 
 * Add Gson JAR file to your project from the [Gson homepage](http://code.google.com/p/google-gson/) (optional).
 * Add the last JAR file for CKEditor if you need from the [Maven Central repository](http://search.maven.org/#search|ga|1|primefaces-extensions) (optional).
 * Add the last JAR file for CodeMirror if you need from the [Maven Central repository](http://search.maven.org/#search|ga|1|primefaces-extensions) (optional).
+* Add Exporter dependencies [Apache POI](http://poi.apache.org/) and [iText](http://itextpdf.com/) if you use the Exporter component.
 
 New snapshots and releases are uploaded to the [public Sonatype's repository](https://oss.sonatype.org/content/groups/public/org/primefaces/extensions/) so that everybody can download them from there. Maven users should configure this repository in a project's ```pom.xml``` to be able to use SNAPSHOTs.
 ```

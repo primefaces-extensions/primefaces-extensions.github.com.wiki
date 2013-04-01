@@ -71,7 +71,12 @@ For the Exporter component, the following additional dependencies are required.
 <dependency>
     <groupId>org.apache.poi</groupId>
     <artifactId>poi</artifactId>
-    <version>3.7</version>
+    <version>3.9</version>
+</dependency>
+<dependency>
+    <groupId>org.apache.poi</groupId>
+    <artifactId>poi-ooxml</artifactId>
+    <version>3.9</version>
 </dependency>
 ```
 

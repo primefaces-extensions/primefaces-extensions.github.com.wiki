@@ -3,7 +3,7 @@
 
 <h2 id="general">General concept and using</h2>
 Components like TimePicker uses a shared I18N text to display localized labels. PrimeFaces Extensions only provides English translations. Pack desired locales with corresponding text into a JavaScript file and add it to your application to support more locales for components that can be localized. Example for file content with German and Russian text:
-```
+```javascript
 PrimeFacesExt.locales.TimePicker['de'] = {
     hourText: 'Stunden',
     minuteText: 'Minuten',
@@ -27,7 +27,7 @@ PrimeFacesExt.locales.TimePicker['de_CH'] = PrimeFacesExt.locales.TimePicker['de
 Following locales with corresponding text are defined currently. Please create an issue ticket and provide localized text if you want to share more locales with community. Thanks!
 <h2 id="timepicker">TimePicker component</h2>
 * English
-```
+```javascript
 PrimeFacesExt.locales.TimePicker['en'] = {
     hourText: 'Hours',
     minuteText: 'Minutes',
@@ -38,7 +38,7 @@ PrimeFacesExt.locales.TimePicker['en'] = {
 };
 ```
 * Russian
-```
+```javascript
 PrimeFacesExt.locales.TimePicker['ru'] = {
     hourText: 'Часы',
     minuteText: 'Минуты',
@@ -49,7 +49,7 @@ PrimeFacesExt.locales.TimePicker['ru'] = {
 };
 ```
 * Czech
-```
+```javascript
 PrimeFacesExt.locales.TimePicker['cs'] = {
     hourText: 'Hodiny',
     minuteText: 'Minuty',
@@ -60,7 +60,7 @@ PrimeFacesExt.locales.TimePicker['cs'] = {
 };
 ```
 * Dutch (Nederlands)
-```
+```javascript
 PrimeFacesExt.locales.TimePicker['nl'] = {
     hourText: 'Uren',
     minuteText: 'Minuten',
@@ -71,7 +71,7 @@ PrimeFacesExt.locales.TimePicker['nl'] = {
 };
 ```
 * French
-```
+```javascript
 PrimeFacesExt.locales.TimePicker['fr'] = {
     hourText: 'Heures',
     minuteText: 'Minutes',
@@ -80,7 +80,7 @@ PrimeFacesExt.locales.TimePicker['fr'] = {
     nowButtonText: 'Maintenant',
     deselectButtonText: 'Désélectionner'
 };
-```
+```javascript
 * Italian
 ```
 PrimeFacesExt.locales.TimePicker['it'] = {
@@ -93,7 +93,7 @@ PrimeFacesExt.locales.TimePicker['it'] = {
 };
 ```
 * Japanese
-```
+```javascript
 PrimeFacesExt.locales.TimePicker['ja'] = {
     hourText: '時間',
     minuteText: '分',
@@ -104,7 +104,7 @@ PrimeFacesExt.locales.TimePicker['ja'] = {
 };
 ```
 * Polish
-```
+```javascript
 PrimeFacesExt.locales.TimePicker['pl'] = {
     hourText: 'Godziny',
     minuteText: 'Minuty',
@@ -115,7 +115,7 @@ PrimeFacesExt.locales.TimePicker['pl'] = {
 };
 ```
 * Slovenian
-```
+```javascript
 PrimeFacesExt.locales.TimePicker['sl'] = {
     hourText: 'Ure',
     minuteText: 'Minute',
@@ -126,7 +126,7 @@ PrimeFacesExt.locales.TimePicker['sl'] = {
 };
 ```
 * Spanish
-```
+```javascript
 PrimeFacesExt.locales.TimePicker['es'] = {
     hourText: 'Hora',
     minuteText: 'Minuto',

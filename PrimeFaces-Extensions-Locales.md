@@ -80,9 +80,9 @@ PrimeFacesExt.locales.TimePicker['fr'] = {
     nowButtonText: 'Maintenant',
     deselectButtonText: 'Désélectionner'
 };
-```javascript
-* Italian
 ```
+* Italian
+```javascript
 PrimeFacesExt.locales.TimePicker['it'] = {
     hourText: 'Ore',
     minuteText: 'Minuti',

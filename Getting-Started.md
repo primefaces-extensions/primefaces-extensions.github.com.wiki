@@ -61,12 +61,26 @@ If you plan to use CKEditor or CodeMirror components, add necessary dependencies
 </dependency>
 ```
 Such resources are placed in separate JAR files because they are really big and optional. We have decided to keep the core JAR file for PrimeFaces Extensions lightweight.
-For the Exporter component, the following additional dependencies are required.  
+For the Exporter component, the following additional dependencies are required.Also we need to add few exclusions which are not required for PDF Exporter.  
 ```xml
 <dependency>
     <groupId>com.lowagie</groupId>
     <artifactId>itext</artifactId>
     <version>2.1.7</version>
+    <exclusions>
+           <exclusion>
+                <groupId>bouncycastle</groupId>
+                <artifactId>bcprov-jdk14</artifactId>
+           </exclusion>
+           <exclusion>
+                <groupId>bouncycastle</groupId>
+                <artifactId>bcmail-jdk14</artifactId>
+           </exclusion>
+           <exclusion>
+                <groupId>org.bouncycastle</groupId>
+                <artifactId>bctsp-jdk14</artifactId>
+           </exclusion>
+    </exclusions>
 </dependency>
 <dependency>
     <groupId>org.apache.poi</groupId>

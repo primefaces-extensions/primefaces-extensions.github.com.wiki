@@ -1,5 +1,6 @@
 * [General concept and using](#general)
 * [TimePicker component](#timepicker)
+* [Timeline component](#timeline)
 
 <h2 id="general">General concept and using</h2>
 Components like TimePicker uses a shared I18N text to display localized labels. PrimeFaces Extensions only provides English translations. Pack desired locales with corresponding text into a JavaScript file and add it to your application to support more locales for components that can be localized. Example for file content with German and Russian text:
@@ -134,5 +135,21 @@ PrimeFacesExt.locales.TimePicker['es'] = {
     closeButtonText: 'Hecho',
     nowButtonText: 'Ahora',
     deselectButtonText: 'Deseleccionar'
+};
+```
+<h2 id="timeline">Timeline component</h2>
+* English
+```javascript
+PrimeFacesExt.locales.Timeline['en'] = {
+    'MONTHS': new Array("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"),
+    'MONTHS_SHORT': new Array("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"),
+    'DAYS': new Array("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"),
+    'DAYS_SHORT': new Array("Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"),
+    'ZOOM_IN': "Zoom in",
+    'ZOOM_OUT': "Zoom out",
+    'MOVE_LEFT': "Move left",
+    'MOVE_RIGHT': "Move right",
+    'NEW': "New",
+    'CREATE_NEW_EVENT': "Create new event"
 };
 ```

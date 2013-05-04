@@ -68,18 +68,18 @@ For the Exporter component, the following additional dependencies are required.A
     <artifactId>itext</artifactId>
     <version>2.1.7</version>
     <exclusions>
-           <exclusion>
-                <groupId>bouncycastle</groupId>
-                <artifactId>bcprov-jdk14</artifactId>
-           </exclusion>
-           <exclusion>
-                <groupId>bouncycastle</groupId>
-                <artifactId>bcmail-jdk14</artifactId>
-           </exclusion>
-           <exclusion>
-                <groupId>org.bouncycastle</groupId>
-                <artifactId>bctsp-jdk14</artifactId>
-           </exclusion>
+        <exclusion>
+            <groupId>bouncycastle</groupId>
+            <artifactId>bcprov-jdk14</artifactId>
+        </exclusion>
+        <exclusion>
+            <groupId>bouncycastle</groupId>
+            <artifactId>bcmail-jdk14</artifactId>
+        </exclusion>
+        <exclusion>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bctsp-jdk14</artifactId>
+        </exclusion>
     </exclusions>
 </dependency>
 <dependency>

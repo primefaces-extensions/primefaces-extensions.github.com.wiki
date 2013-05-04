@@ -1,3 +1,6 @@
+* **04.05.2013 Release 0.7.0, PrimeFaces Extensions.**
+ * Main release, built on top of PrimeFaces 3.5.
+ * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?milestone=3&page=1&state=closed).
 * **03.02.2013 Release 0.6.3, PrimeFaces Extensions.**
  * Maintenance release.
  * [Fixed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?milestone=2&page=1&sort=created&state=closed).

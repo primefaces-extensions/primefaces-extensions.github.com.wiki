@@ -195,12 +195,3 @@ Resources (CSS, JavaScript files) in the delivered JAR files are compressed and 
 </context-param>
 ```
 Default value of the parameter `org.primefaces.extensions.DELIVER_UNCOMPRESSED_RESOURCES` is `true`.
-<h3 id="resource_urls">Appending current version to resource URLs</h3>
-PrimeFaces removed their resource handling since the 3.3 version. That means, no version number is appended to PrimeFaces resource URLs. If you set the following parameter to true, the current version will be appended to all resource URLs.
-```
-<context-param>
-    <param-name>org.primefaces.extensions.WRAP_PRIME_FACES_RESOURCES</param-name>
-    <param-value>true</param-value>
-</context-param>
-```
-This feature allows to prevent resource caching in browser across different library versions. Default value of the parameter `org.primefaces.extensions.WRAP_PRIME_FACES_RESOURCES` is false.

@@ -7,7 +7,6 @@
 * [Using in facelets](#facelets)
 * [Configuration](#config)
  * [Compressed vs. uncompressed resources](#resource_comp)
- * [Appending current version to resource URLs](#resource_urls)
 
 <h2 id="deps">Dependencies</h2>
 <h3 id="mavenusers">Maven users</h3>

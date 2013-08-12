@@ -1,4 +1,4 @@
-* **03.02.2012 Release 1.0.0, Resources Optimizer Maven plugin.**
+* **12.08.2013 Release 1.0.0, Resources Optimizer Maven plugin.**
  * [Fixed issue 147](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues/147).
  * [Fixed issue 150](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues/150).
 * **05.06.2013 Release 0.7.1, PrimeFaces Extensions.**

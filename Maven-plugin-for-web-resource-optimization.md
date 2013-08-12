@@ -81,7 +81,7 @@ Maven plugin for resource optimization is available in the Maven Central reposit
     <plugin>
       <groupId>org.primefaces.extensions</groupId>
       <artifactId>resources-optimizer-maven-plugin</artifactId>
-      <version>0.6</version>
+      <version>1.0.0</version>
       <executions>
         <execution>
           <id>optimize</id>
@@ -100,7 +100,7 @@ The last released version can be determined by [searching in the Maven Central r
 <plugin>
   <groupId>org.primefaces.extensions</groupId>
   <artifactId>resources-optimizer-maven-plugin</artifactId>
-  <version>0.6</version>
+  <version>1.0.0</version>
   <executions>
     <execution>
       <id>optimize</id>
@@ -119,7 +119,7 @@ And that's all in the simplest case. In this case only an input directory is spe
 <plugin>
   <groupId>org.primefaces.extensions</groupId>
   <artifactId>resources-optimizer-maven-plugin</artifactId>
-  <version>0.6</version>
+  <version>1.0.0</version>
   <executions>
     <execution>
       <id>optimize</id>

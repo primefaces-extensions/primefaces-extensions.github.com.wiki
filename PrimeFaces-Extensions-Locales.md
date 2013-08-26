@@ -280,3 +280,19 @@ PrimeFacesExt.locales.Timeline['it'] = {
     'CREATE_NEW_EVENT': "Creare nuovo evento"
 };
 ```
+* Finnish
+```javascript
+PrimeFacesExt.locales.Timeline['fi'] = {
+	    'MONTHS': ["Tammikuu", "Helmikuu", "Maaliskuu", "Huhtikuu", "Toukokuu", "Kesäkuu", "Heinäkuu", "Elokuu", "Syyskuu", "Lokakuu", "Marraskuu", "Joulukuu" ],
+	    'MONTHS_SHORT': ["Tam", "Hel", "Maa", "Huh", "Tou", "Kes", "Hei", "Elo", "Syy", "Lok", "Mar", "Jou" ],
+	    'DAYS': ["Sunnuntai", "Maanantai", "Tiistai", "Keskiviikko", "Torstai", "Perjantai", "Lauantai"],
+	    'DAYS_SHORT': ["Sun", "Maa", "Tii", "Kes", "Tor", "Per", "Lau"],
+	    'ZOOM_IN': "Zoomaa lähemmäs",
+	    'ZOOM_OUT': "Zoomaa kauemmas",
+	    'MOVE_LEFT': "Siirry vasemmalle",
+	    'MOVE_RIGHT': "Siirry oikealle",
+	    'NEW': "Uusi",
+	    'CREATE_NEW_EVENT': "Luo uusi tapahtuma"
+	};
+};
+```

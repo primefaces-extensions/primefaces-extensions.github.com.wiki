@@ -1,3 +1,6 @@
+* **16.09.2013 Release 1.0.0.RC1, PrimeFaces Extensions.**
+ * Main release, built on top of PrimeFaces 4.0.RC1.
+ * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?milestone=5&page=1&sort=created&state=closed).
 * **12.08.2013 Release 1.0.0, Resources Optimizer Maven plugin.**
  * [Fixed issue 147](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues/147).
  * [Fixed issue 150](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues/150).

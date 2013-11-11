@@ -22,7 +22,7 @@ No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Exten
     ...
 </dependencies>
 ```
-Dependency to the PrimeFaces is defined as a transitive dependency, so that there isn't need to include it explicitly. But make sure that you have the PrimeFaces repository in your `pom.xml` as described [here](http://www.primefaces.org/downloads.html). This is necessary because PrimeFaces' JAR file is not available in the Maven central repository.
+Dependency to the PrimeFaces is defined as a transitive dependency, so that there isn't need to include it explicitly. But make sure that you have the PrimeFaces repository in your `pom.xml` as described [here](http://www.primefaces.org/downloads.html) if you use an old version of PrimeFaces.
 
 It is also possible to exclude the transitive dependency to the PrimeFaces core project and use another version than version defined by this transitive dependency. This can be done with `dependencyManagement` tag. Example:
 ```xml

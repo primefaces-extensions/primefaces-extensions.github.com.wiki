@@ -1,3 +1,6 @@
+* **11.11.2013 Release 1.1.0, PrimeFaces Extensions.**
+ * Maintenance release with a new component FluidGrid.
+ * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?milestone=7&page=1&sort=created&state=closed).
 * **03.10.2013 Release 1.0.0, PrimeFaces Extensions.**
  * Final release, built on top of PrimeFaces 4.0.
  * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?milestone=5&page=1&sort=created&state=closed).

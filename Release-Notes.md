@@ -1,3 +1,5 @@
+* **01.01.2014 Release 1.2.1, PrimeFaces Extensions.**
+ * Maintenance release due to some encountered issues in 1.2.0.
 * **28.12.2013 Release 1.2.0, PrimeFaces Extensions.**
  * Maintenance release with a new component QRCode.
  * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?milestone=8&page=1&sort=created&state=closed).

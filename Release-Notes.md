@@ -1,3 +1,5 @@
+* **18.04.2014 Release 1.1.0, Resources Optimizer Maven plugin.**
+ * Updated Google Closure Compiler, version v20140407
 * **01.01.2014 Release 1.2.1, PrimeFaces Extensions.**
  * Maintenance release due to some encountered issues in 1.2.0.
 * **28.12.2013 Release 1.2.0, PrimeFaces Extensions.**

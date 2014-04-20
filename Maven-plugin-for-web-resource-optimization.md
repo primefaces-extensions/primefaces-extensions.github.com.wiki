@@ -81,7 +81,7 @@ Maven plugin for resource optimization is available in the Maven Central reposit
     <plugin>
       <groupId>org.primefaces.extensions</groupId>
       <artifactId>resources-optimizer-maven-plugin</artifactId>
-      <version>1.0.0</version>
+      <version>1.1.0</version>
       <executions>
         <execution>
           <id>optimize</id>
@@ -100,7 +100,7 @@ The last released version can be determined by [searching in the Maven Central r
 <plugin>
   <groupId>org.primefaces.extensions</groupId>
   <artifactId>resources-optimizer-maven-plugin</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
   <executions>
     <execution>
       <id>optimize</id>
@@ -119,7 +119,7 @@ And that's all in the simplest case. In this case only an input directory is spe
 <plugin>
   <groupId>org.primefaces.extensions</groupId>
   <artifactId>resources-optimizer-maven-plugin</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
   <executions>
     <execution>
       <id>optimize</id>
@@ -329,7 +329,6 @@ We prepared three sample configurations. Standard WAR packaging does not expose 
     <plugin>
       <groupId>org.apache.maven.plugins</groupId>
       <artifactId>maven-resources-plugin</artifactId>
-      <version>2.5</version>
       <executions>
         <execution>
           <id>copy-resources</id>
@@ -376,7 +375,6 @@ We prepared three sample configurations. Standard WAR packaging does not expose 
     <plugin>
       <groupId>org.apache.maven.plugins</groupId>
       <artifactId>maven-war-plugin</artifactId>
-      <version>2.1.1</version>
       <executions>
         <execution>
           <id>war</id>
@@ -408,7 +406,6 @@ In the example above we set `warSourceDirectory` for the _maven-war-plugin_ to `
     <plugin>
       <groupId>org.apache.maven.plugins</groupId>
       <artifactId>maven-resources-plugin</artifactId>
-      <version>2.5</version>
       <executions>
         <execution>
           <id>copy-resources</id>
@@ -477,7 +474,6 @@ In the example above we set `warSourceDirectory` for the _maven-war-plugin_ to `
     <plugin>
       <groupId>org.apache.maven.plugins</groupId>
       <artifactId>maven-war-plugin</artifactId>
-      <version>2.1.1</version>
       <executions>
         <execution>
           <id>war</id>

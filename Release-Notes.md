@@ -1,3 +1,6 @@
+* **05.05.2014 Release 2.0.0, PrimeFaces Extensions.**
+ * Final release, built on top of PrimeFaces 5.0.
+ * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?milestone=9&page=1&sort=created&state=closed).
 * **18.04.2014 Release 1.1.0, Resources Optimizer Maven plugin.**
  * Updated Google Closure Compiler, version v20140407
 * **01.01.2014 Release 1.2.1, PrimeFaces Extensions.**

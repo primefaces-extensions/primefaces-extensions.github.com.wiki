@@ -133,7 +133,7 @@ The master-pom (in the `master-pom` folder) should be built at first because it 
 ```
 mvn install
 ```
-Showcase is prepared to run with Jetty 8 server. To run it with JSF Mojarra implementation, go to the cloned showcase project (in the `showcase` folder) and type in the console / terminal window
+Showcase is prepared to run with Jetty server. To run it with JSF Mojarra implementation, go to the cloned showcase project (in the `showcase` folder) and type in the console / terminal window
 ```
 mvn jetty:run
 ```
@@ -160,7 +160,7 @@ You are done. You can use PrimeFaces Extensions as follows:
       xmlns:ui="http://java.sun.com/jsf/facelets"
       xmlns:pe="http://primefaces.org/ui/extensions">
 <f:view contentType="text/html" locale="en">
-    <pe:head title="PrimeFaces Extensions - ShowCase" shortcutIcon="#{request.contextPath}/favicon.ico">
+    <pe:head title="PrimeFaces Extensions - ShowCase">
         <f:facet name="first">
             <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
             <meta http-equiv="pragma" content="no-cache"/>

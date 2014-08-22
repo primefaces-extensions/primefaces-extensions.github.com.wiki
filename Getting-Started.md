@@ -187,7 +187,7 @@ You are done. You can use PrimeFaces Extensions as follows:
 <h2 id="config">Configuration</h2>
 <h3 id="resource_comp">Compressed vs. uncompressed resources</h3>
 Resources (CSS, JavaScript files) in the delivered JAR files are compressed and uncompressed. PrimeFaces Extensions streams down compressed resources for the JSF ProjectStage "Production" and it streams down uncompressed resources for the ProjectStage "Development". This allows to debug resources and report issues more efficient. JSF ProjectStage can be configured in `web.xml` by context parameter `javax.faces.PROJECT_STAGE`. It's also possible to use compressed resources with the ProjectStage "Development". In this case you need to have a special configuration parameter in `web.xml`.
-```
+```xml
 <context-param>
     <param-name>org.primefaces.extensions.DELIVER_UNCOMPRESSED_RESOURCES</param-name>
     <param-value>false</param-value>

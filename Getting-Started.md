@@ -103,7 +103,7 @@ For the Exporter component, the following additional dependencies are required.A
 * Add Exporter dependencies [Apache POI](http://poi.apache.org/) and [iText](http://itextpdf.com/) if you use the Exporter component.
 
 New snapshots and releases are uploaded to the [public Sonatype's repository](https://oss.sonatype.org/content/groups/public/org/primefaces/extensions/) so that everybody can download them from there. Maven users should configure this repository in a project's ```pom.xml``` to be able to use SNAPSHOTs.
-```
+```xml
 <repositories>
   <repository>
     <id>sonatype-oss-public</id>
@@ -152,7 +152,7 @@ Add the following namespace to your facelets pages.
 xmlns:pe="http://primefaces.org/ui/extensions"
 ```
 You are done. You can use PrimeFaces Extensions as follows:
-```
+```xhtml
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:f="http://java.sun.com/jsf/core"

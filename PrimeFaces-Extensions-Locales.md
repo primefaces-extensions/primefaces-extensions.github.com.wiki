@@ -1,6 +1,6 @@
 * [General concept and using](#general)
-* [TimePicker component](#timepicker)
-* [Timeline component](#timeline)
+* [TimePicker component](#timepicker-component)
+* [Timeline component](#timeline-component)
 
 <h2 id="general">General concept and using</h2>
 Components like TimePicker and Timeline use a shared I18N text to display localized labels. PrimeFaces Extensions only provides English translations. Pack desired locales with corresponding text into a JavaScript file and add it to your application to support more locales for components that can be localized. Example for file content with German and Russian text:

@@ -17,7 +17,7 @@ No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Exten
     <dependency>
         <groupId>org.primefaces.extensions</groupId>
         <artifactId>primefaces-extensions</artifactId>
-        <version>2.1.0</version>
+        <version>3.0.0</version>
     </dependency>
     ...
 </dependencies>
@@ -31,12 +31,12 @@ It is also possible to exclude the transitive dependency to the PrimeFaces core 
     <dependency>
         <groupId>org.primefaces.extensions</groupId>
         <artifactId>primefaces-extensions</artifactId>
-        <version>2.1.0</version>
+        <version>3.0.0</version>
     </dependency>
     <dependency>
         <groupId>org.primefaces</groupId>
         <artifactId>primefaces</artifactId>
-        <version>5.0</version>
+        <version>5.1</version>
     </dependency>
     ...
 </dependencyManagement>
@@ -50,13 +50,13 @@ If you plan to use CKEditor or CodeMirror components, add necessary dependencies
 <dependency>
     <groupId>org.primefaces.extensions</groupId>
     <artifactId>resources-ckeditor</artifactId>
-    <version>2.1.0</version>
+    <version>3.0.0</version>
 </dependency>
 
 <dependency>
     <groupId>org.primefaces.extensions</groupId>
     <artifactId>resources-codemirror</artifactId>
-    <version>2.1.0</version>
+    <version>3.0.0</version>
 </dependency>
 ```
 Such resources are placed in separate JAR files because they are really big and optional. We have decided to keep the core JAR file for PrimeFaces Extensions lightweight.

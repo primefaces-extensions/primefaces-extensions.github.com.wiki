@@ -2,6 +2,9 @@
  * Final release, built on top of PrimeFaces 5.1
  * New components: pe:countDown, pe:knob, pe:gravatar, pe:documentViewer, pe:analogClock, pe:gChart.
  * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=milestone%3A3.0.0+is%3Aclosed).
+* **18.03.2015 Release 1.2.0, Resources Optimizer Maven plugin.**
+ * Added LICENSE.txt
+ * Updated Google Closure Compiler, version v20150315
 * **22.08.2014 Release 2.1.0, PrimeFaces Extensions.**
  * Maintenance release.
  * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=milestone%3A2.1.0+is%3Aclosed)

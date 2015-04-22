@@ -17,7 +17,7 @@ No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Exten
     <dependency>
         <groupId>org.primefaces.extensions</groupId>
         <artifactId>primefaces-extensions</artifactId>
-        <version>3.0.0</version>
+        <version>3.1.0</version>
     </dependency>
     ...
 </dependencies>
@@ -31,12 +31,12 @@ It is also possible to exclude the transitive dependency to the PrimeFaces core 
     <dependency>
         <groupId>org.primefaces.extensions</groupId>
         <artifactId>primefaces-extensions</artifactId>
-        <version>3.0.0</version>
+        <version>3.1.0</version>
     </dependency>
     <dependency>
         <groupId>org.primefaces</groupId>
         <artifactId>primefaces</artifactId>
-        <version>5.1</version>
+        <version>5.2</version>
     </dependency>
     ...
 </dependencyManagement>
@@ -50,13 +50,13 @@ If you plan to use CKEditor or CodeMirror components, add necessary dependencies
 <dependency>
     <groupId>org.primefaces.extensions</groupId>
     <artifactId>resources-ckeditor</artifactId>
-    <version>3.0.0</version>
+    <version>3.1.0</version>
 </dependency>
 
 <dependency>
     <groupId>org.primefaces.extensions</groupId>
     <artifactId>resources-codemirror</artifactId>
-    <version>3.0.0</version>
+    <version>3.1.0</version>
 </dependency>
 ```
 Such resources are placed in separate JAR files because they are really big and optional. We have decided to keep the core JAR file for PrimeFaces Extensions lightweight.
@@ -189,7 +189,9 @@ You are done. You can use PrimeFaces Extensions as follows:
 Resources (CSS, JavaScript files) in the delivered JAR files are compressed and uncompressed. PrimeFaces Extensions streams down compressed resources for the JSF ProjectStage "Production" and it streams down uncompressed resources for the ProjectStage "Development". This allows to debug resources and report issues more efficient. JSF ProjectStage can be configured in `web.xml` by context parameter `javax.faces.PROJECT_STAGE`. It's also possible to use compressed resources with the ProjectStage "Development". In this case you need to have a special configuration parameter in `web.xml`.
 ```xml
 <context-param>
-    <param-name>org.primefaces.extensions.DELIVER_UNCOMPRESSED_RESOURCES</param-name>
+    <param-name>
+        org.primefaces.extensions.DELIVER_UNCOMPRESSED_RESOURCES
+    </param-name>
     <param-value>false</param-value>
 </context-param>
 ```

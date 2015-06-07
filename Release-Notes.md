@@ -1,4 +1,4 @@
-* **02.06.2015 Release 1.3.0, Resources Optimizer Maven plugin.**
+* **07.06.2015 Release 2.0.0, Resources Optimizer Maven plugin.**
  * Added support for source map generation of JavaScrip files
  * Updated Google Closure Compiler and YUICompressor
 * **22.04.2015 Release 3.1.0, PrimeFaces Extensions.**

@@ -1,3 +1,6 @@
+* **10.06.2015 Release 3.2.0, PrimeFaces Extensions.**
+ * Maintenance release, built on top of PrimeFaces 5.2
+ * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=milestone%3A3.2.0+is%3Aclosed).
 * **07.06.2015 Release 2.0.0, Resources Optimizer Maven plugin.**
  * Added support for source map generation of JavaScrip files
  * Updated Google Closure Compiler and YUICompressor

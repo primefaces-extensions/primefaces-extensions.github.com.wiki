@@ -146,6 +146,32 @@ And that's all in the simplest case. In this case only an input directory is spe
 ```
 This sample shows how to overwrite default configuration and work with resources sets. You can overwrite default settings: input directory, compilation level, warning level, behavior in case of warnings, file encoding, files to be included / excluded, aggregation rules and desired suffix for minified resources. See the next section for more details. Resources sets are optional and allows more configuration control. In the example above we have two resources sets. One for JavaScript files and one for CSS files. Each resources set can overwrite (redefine) settings for input directory where files are located, compilation level, warning level, includes, excludes and aggregation rules. The first `resourcesSet` includes JavaScript files except jQuery files which are usally already minified and can't be compressed with `ADVANCED_OPTIMIZATIONS` at the moment. Therefore, they are excluded. You can exclude single files or entire directories. The second `resourcesSet` compresses CSS files and merges them to one file according to the tag `outputFile`. Merging to one big file is possible from different `resourcesSet` as well. Merged content is always appended to an output file if the file already exists. The configuration above also shows how to enable data URI feature. To enable this feature set `useDataUri` flag to `true`.
 
+```xml
+<plugin>
+    <groupId>org.primefaces.extensions</groupId>
+    <artifactId>resources-optimizer-maven-plugin</artifactId>
+    <version>2.0.0</version>
+    <configuration>
+        <sourceMap>
+            <create>true</create>
+            <outputDir>${project.basedir}/src/sourcemap/${project.version}</outputDir>
+            <sourceMapRoot>
+				https://raw.githubusercontent.com/someproject/master/src/sourcemap/${project.version}/
+            </sourceMapRoot>
+        </sourceMap>
+    </configuration>
+    <executions>
+        <execution>
+            <id>optimize</id>
+            <phase>prepare-package</phase>
+            <goals>
+                <goal>optimize</goal>
+            </goals>
+        </execution>
+    </executions>
+</plugin>
+```
+
 <h2 id="cfgdetails">Dive into configuration details</h2>
 The plugin is highly configurable. The following table gives an overview about all configuration details inside of `configuration` tag. It doesn't cover the configuration of `resourcesSet`.
 
@@ -516,7 +542,7 @@ Configuration examples demonstrate several common use cases.
   </resourcesSets>
 </configuration>
 ```
-This is an example for the PrimeFaces project, the picture "Comparison optimization of resources in bytes" was made for. The next example demonstrates how we configured our PrimeFaces Extensions project. This configuration uses `subDirMode`, `withoutCompress` parameters and prepares compressed and uncompressed resources. Such preparation takes place by using of _maven-resources-plugin_ which is placed in front of _resources-optimizer-maven-plugin_. A special JSF ResourceHandler can stream down uncompressed resources to the browser for the ProjectStage "Development".
+The next example demonstrates how the configuration for [PrimeFaces Extensions](http://primefaces-extensions.github.io/) project was made in the past. This configuration uses `subDirMode`, `withoutCompress` parameters and prepares compressed and uncompressed resources. Such preparation takes place by using of _maven-resources-plugin_ which is placed in front of _resources-optimizer-maven-plugin_. A special JSF ResourceHandler could stream down uncompressed resources to the browser for the ProjectStage "Development".
 ```xml
 <plugin>
   <groupId>org.apache.maven.plugins</groupId>

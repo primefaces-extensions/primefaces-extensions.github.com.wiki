@@ -3,7 +3,7 @@
   * [Goal of this plugin](#goal-of-this-plugin)
   * [Source Maps](#source-maps)
   * [Data URIs](#data-uris)
-  * [Plugin setup and simple configuration](#setup)
+  * [Plugin setup and simple configuration](#plugin-setup-and-simple-configuration)
  * [Dive into configuration details](#cfgdetails)
  * [Configuration examples](#cfgex)
   * [Configuration for JAR projects](#cfgjar)

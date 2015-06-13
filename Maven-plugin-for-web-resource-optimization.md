@@ -4,7 +4,7 @@
   * [Source Maps](#source-maps)
   * [Data URIs](#data-uris)
   * [Plugin setup and simple configuration](#plugin-setup-and-simple-configuration)
- * [Dive into configuration details](#cfgdetails)
+ * [Dive into configuration details](#dive-into-configuration-details)
  * [Configuration examples](#cfgex)
   * [Configuration for JAR projects](#cfgjar)
   * [Configuration for WAR projects](#cfgwar)

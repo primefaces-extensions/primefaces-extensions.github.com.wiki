@@ -555,7 +555,7 @@ If you use an aggregation tag, you can prepend any other file containing some co
 </resourcesSet>
 ```
 <h3 id="advopti">Why does my JavaScript code stop working when I use ADVANCED_OPTIMIZATIONS?</h3>
-Using Advanced mode usually requires some preparation and code changes. [Advanced Compilation and Externs](http://code.google.com/intl/en/closure/compiler/docs/api-tutorial3.html) explains how to make sure your code works with ADVANCED_OPTIMIZATIONS. You will probably see warnings or errors as well if you use warning levels like DEFAULT or VERBOSE. The Google Closure Compiler validates JavaScript code. E.g. if you declare a global variable without the keyword `var`, you will see a warning JSC_UNDEFINED_VARIABLE. Warning level can be set in the plugin configuration by the tag `warningLevel`.
+Using Advanced mode usually requires some preparation and code changes. [Advanced Compilation and Externs](https://developers.google.com/closure/compiler/docs/api-tutorial3) explains how to make sure your code works with ADVANCED_OPTIMIZATIONS. You will probably see warnings or errors as well if you use warning levels like DEFAULT or VERBOSE. The Google Closure Compiler validates JavaScript code. E.g. if you declare a global variable without the keyword `var`, you will see a warning JSC_UNDEFINED_VARIABLE. Warning level can be set in the plugin configuration by the tag `warningLevel`.
 <h3 id="wrongresult">Are there cases where the optimization fails or produces a wrong result?</h3>
 There are some rare cases causing problems. Google Closure Compiler has a well-known issue with `eval()` method. `eval()` is EVIL :-), we know, but many "old" scripts still uses this construct. This code e.g.
 ```javascript

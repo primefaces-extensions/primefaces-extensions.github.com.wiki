@@ -181,6 +181,7 @@ The source map `timeline.js.map` has the content:
     "names":["links","google","undefined","Array","prototype","indexOf","Array.prototype.indexOf",...]
 }
 ```
+If the development tools has identified that the source map is available, it will be fetched along with referenced uncompressed source file `timeline.source.js`. The source file appears in the development tools, you can set breakpoint(s) and debug it.
 
 <h2 id="cfgdetails">Dive into configuration details</h2>
 The plugin is highly configurable. The following table gives an overview about all configuration details inside of `configuration` tag. It doesn't cover the configuration of `resourcesSet`.

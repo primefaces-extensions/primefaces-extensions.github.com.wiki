@@ -1,6 +1,6 @@
 <img src="http://fractalsoft.de/common/images/speed.png" align="right"/>
- * [Quick introduction](#intro)
-  * [Goal of this plugin](#goal)
+ * [Quick introduction](#quick-introduction)
+  * [Goal of this plugin](#goal-of-this-plugin)
   * [Source Maps](#source-maps)
   * [Data URIs](#data-uris)
   * [Plugin setup and simple configuration](#setup)

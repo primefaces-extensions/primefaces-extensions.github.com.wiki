@@ -145,7 +145,7 @@ And that's all in the simplest case. In this case only an input directory is spe
 </plugin>
 ```
 This sample shows how to overwrite default configuration and work with resources sets. You can overwrite default settings: input directory, compilation level, warning level, behavior in case of warnings, file encoding, files to be included / excluded, aggregation rules and desired suffix for minified resources. See the next section for more details. Resources sets are optional and allows more configuration control. In the example above we have two resources sets. One for JavaScript files and one for CSS files. Each resources set can overwrite (redefine) settings for input directory where files are located, compilation level, warning level, includes, excludes and aggregation rules. The first `resourcesSet` includes JavaScript files except jQuery files which are usally already minified and can't be compressed with `ADVANCED_OPTIMIZATIONS` at the moment. Therefore, they are excluded. You can exclude single files or entire directories. The second `resourcesSet` compresses CSS files and merges them to one file according to the tag `outputFile`. Merging to one big file is possible from different `resourcesSet` as well. Merged content is always appended to an output file if the file already exists. The configuration above also shows how to enable data URI feature. To enable this feature set `useDataUri` flag to `true`.
-
+The next example demonstrates simple settings for source map configuration. 
 ```xml
 <plugin>
     <groupId>org.primefaces.extensions</groupId>
@@ -160,16 +160,23 @@ This sample shows how to overwrite default configuration and work with resources
             </sourceMapRoot>
         </sourceMap>
     </configuration>
-    <executions>
-        <execution>
-            <id>optimize</id>
-            <phase>prepare-package</phase>
-            <goals>
-                <goal>optimize</goal>
-            </goals>
-        </execution>
-    </executions>
+    ...
 </plugin>
+```
+That means, a compressed file, say `timeline.js`, has the following line at the end:
+```js
+//# sourceMappingURL=https://raw.githubusercontent.com/someproject/master/src/sourcemap/3.2.0/timeline.js.map
+```
+The source map `timeline.js.map` has the content:
+```js
+{
+"version":3,
+"file":"timeline.js",
+"lineCount":238,
+"mappings":"A;;;;;;;;;;;;;;;;;;;;AA4DqB,WAArB,GAAI,MAAOA,MAAX,GACIA,KADJ,CACY,EADZ,CAUsB,YAAtB,GAAI,MAAOC,OAAX,GACIA,MADJ,...
+"sources":["timeline.source.js"],
+"names":["links","google","undefined","Array","prototype","indexOf","Array.prototype.indexOf","obj","i","length","forEach",...]
+}
 ```
 
 <h2 id="cfgdetails">Dive into configuration details</h2>

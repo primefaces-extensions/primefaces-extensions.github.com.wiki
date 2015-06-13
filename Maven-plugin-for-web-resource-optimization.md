@@ -566,7 +566,7 @@ eval('myHandler(node)');
 ```javascript
 eval('a.' + b)
 ```
-are problematic as well. Sure, writing `a[b]` would solve the problem, but we can not do that for third-party libraries. Better would be to use the same approach applied by [UglifyJS](http://badassjs.com/post/971960912/uglifyjs-a-fast-new-javascript-compressor-for-node-js). The good approach is: "If `eval()` or `with{}` are used in some scope, then all variables in that scope and any variables in the parent scopes will remain unmangled, and any references to such variables remain unmangled as well."
+are problematic as well. Sure, writing `a[b]` would solve the problem, but we can not do that for third-party libraries. Better would be to use the same approach applied by [UglifyJS](https://github.com/mishoo/UglifyJS2). A good approach would be: "If `eval()` or `with{}` are used in some scope, then all variables in that scope and any variables in the parent scopes will remain unmangled, and any references to such variables remain unmangled as well."
 YUI Compressor has troubles with some bizarre constructs as well. We have figured out e.g. that using of comments and a well-known Internet Explorer hack with `*` sign together stops the plugin's running. This CSS snippet leads to the problem and breaks the optimization:
 ```css
 /* float clearing for IE6 */

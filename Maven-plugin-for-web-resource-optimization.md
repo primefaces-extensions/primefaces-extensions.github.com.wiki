@@ -55,7 +55,7 @@ If the image is not found in the specified directories, then it doesn't get tran
     background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgA ... BJRU5ErkJggg==") !important;
 }
 ```
-Supported mime-types are: image/gif, image/jpeg and image/png, so that GIF, JPEG, JPG and PNG images can be converted to data URIs.
+Supported mime-types are: `image/gif`, `image/jpeg` and `image/png`, so that GIF, JPEG, JPG and PNG images can be converted to data URIs.
 <h3 id="setup">Plugin setup and simple configuration</h3>
 Maven plugin for resource optimization is available in the Maven Central repository. You can use it by adding the following dependency to your pom.xml:
 ```xml

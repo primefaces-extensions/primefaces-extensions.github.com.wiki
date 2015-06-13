@@ -1,6 +1,7 @@
 <img src="http://fractalsoft.de/common/images/speed.png" align="right"/>
  * [Quick introduction](#intro)
   * [Goal of this plugin](#goal)
+  * [Source Maps](#sourcemaps)
   * [Data URIs](#datauri)
   * [Plugin setup and simple configuration](#setup)
  * [Dive into configuration details](#cfgdetails)
@@ -16,7 +17,7 @@
 
 <h2 id="intro">Quick introduction</h2>
 <h3 id="goal">Goal of this plugin</h3>
-The Maven plugin takes advantage of [Google Closure Compiler](https://github.com/google/closure-compiler) and [YUI Compressor](http://developer.yahoo.com/yui/compressor/). Google Closure Compiler produces better compression results for JavaScript files than YUI Compressor. But it can not compress CSS files, so that YUI Compressor is used for that. This plugin can help you to speed up web applications by compressing and combining JavaScript and CSS resources. It's simple configurable and powerful at the same time. The plugin was tested for a lot of web applications and has produced very good results. Each single JavaScript file was better compressed with Google Closure Compiler than with any other tool, even in simple mode (see compilation level below). There are many similar tests in the Internet. In advanced mode the difference was dramatic. But be careful by using of advanced mode by reason of [some restrictions](http://code.google.com/intl/en/closure/compiler/docs/api-tutorial3.html) like dead code removal. Follow recommendations for Closure Compiler please to avoid unwanted surprises.
+The Maven plugin takes advantage of [Google Closure Compiler](https://github.com/google/closure-compiler) and [YUI Compressor](http://developer.yahoo.com/yui/compressor/). Google Closure Compiler produces better compression results for JavaScript files than YUI Compressor. But it can not compress CSS files, so that YUI Compressor is used for that. This plugin can help you to speed up web applications by compressing and combining JavaScript and CSS resources. It's simple configurable and powerful at the same time. The plugin was tested for a lot of web applications and has produced very good results. Each single JavaScript file was better compressed with Google Closure Compiler than with any other tool, even in simple mode (see compilation level below). There are many similar tests in the Internet. In advanced mode the difference was dramatic. But be careful by using of advanced mode by reason of [some restrictions](https://developers.google.com/closure/compiler/docs/limitations) like dead code removal. Follow recommendations for Closure Compiler please to avoid unwanted surprises.
 
 The plugin shows statistic in the output console, e.g.
 
@@ -26,7 +27,11 @@ The plugin shows statistic in the output console, e.g.
     [INFO] Optimized resources have 48.23% of original size
     [INFO] =========================================================
 
-Another goal and feature of this Maven plugin is handling of Data URIs.
+Another goal and feature of this Maven plugin is creation of Source Maps and handling of Data URIs.
+
+<h3 id="sourcemaps">Source Maps</h3>
+A
+
 <h3 id="datauri">Data URIs</h3>
 Data URIs are an interesting concept on the Web. Read ["Data URIs explained"](http://www.nczonline.net/blog/2009/10/27/data-uris-explained/) please if you don't know what it does mean. Data URIs allow any file to be embedded inline within CSS. This technique allows separate elements such as images to be fetched in a single HTTP request rather than multiple HTTP requests, what can be more efficient. Decreasing the number of requests results in better page performance. "Minimize HTTP requests" is actually the first rule of the ["Yahoo! Exceptional Performance Best Practices"](http://developer.yahoo.com/performance/rules.html), and it specifically mentions data URIs. The plugin allows to embed data URIs for referenced images in style sheets. Data URIs are supported for all modern browsers: Gecko-based (Firefox, SeaMonkey, Camino, etc.), WebKit-based (Safari, Google Chrome), Opera, Konqueror, Internet Explorer 8 and higher. For Internet Explorer 8 data URIs must be smaller than 32 KB. Internet Explorer 9 does not have this 32 KB limitation. IE versions 5-7 lack support of data URIs, but there is MHTML – when you need data URIs in IE7 and under. If you need such support for old IE versions, you can use a command line tool [CSSEmbed](https://github.com/nzakas/cssembed) which can deal with MHTML. This Maven plugin doesn't support MHTML. It's problematic because you need to include CSS files with conditional comments separately - for IE7 and under and all other browsers. How does the conversion to data URIs work?
 Plugin reads the content of CSS files. A special `java.io.Reader` implementation looks for tokens `#{resource[...]}` in CSS files. This is a syntax for image references in JSF 2. Token should start with `#{resource[` and ends with `]}`. The content inside contains image path in JSF syntax. Examples:

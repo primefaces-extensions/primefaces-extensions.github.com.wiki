@@ -9,11 +9,11 @@
   * [Configuration for JAR projects](#configuration-for-jar-projects)
   * [Configuration for WAR projects](#configuration-for-war-projects)
  * [Frequently Asked Questions](#frequently-asked-questions)
-  * [Why I see line breaks in compressed files?](#linebreaks)
-  * [How to preserve comments in compressed files?](#comments)
-  * [How to add a copyright or license comment to an combined file?](#copyright)
-  * [Why does my JavaScript code stop working when I use ADVANCED_OPTIMIZATIONS?](#advopti)
-  * [Are there cases where the optimization fails or produces a wrong result?](#wrongresult)
+  * [Why I see line breaks in compressed files?](#why-i-see-line-breaks-in-compressed-files)
+  * [How to preserve comments in compressed files?](#how-to-preserve-comments-in-compressed-files)
+  * [How to add a copyright or license comment to an combined file?](#how-to-add-a-copyright-or-license-comment-to-an-combined-file)
+  * [Why does my JavaScript code stop working when I use ADVANCED_OPTIMIZATIONS?](#why-does-my-JavaScript-code-stop-working-when-I-use-ADVANCED_OPTIMIZATIONS)
+  * [Are there cases where the optimization fails or produces a wrong result?](#are-there-cases-where-the-optimization-fails-or-produces-a-wrong-result)
 
 <h2 id="intro">Quick introduction</h2>
 <h3 id="goal">Goal of this plugin</h3>

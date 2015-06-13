@@ -1,8 +1,8 @@
 <img src="http://fractalsoft.de/common/images/speed.png" align="right"/>
  * [Quick introduction](#intro)
   * [Goal of this plugin](#goal)
-  * [Source Maps](#sourcemaps)
-  * [Data URIs](#datauri)
+  * [Source Maps](#source-maps)
+  * [Data URIs](#data-uris)
   * [Plugin setup and simple configuration](#setup)
  * [Dive into configuration details](#cfgdetails)
  * [Configuration examples](#cfgex)

@@ -6,7 +6,7 @@
   * [Plugin setup and simple configuration](#plugin-setup-and-simple-configuration)
  * [Dive into configuration details](#dive-into-configuration-details)
  * [Configuration examples](#configuration-examples)
-  * [Configuration for JAR projects](#cfgjar)
+  * [Configuration for JAR projects](#configuration-for-jar-projects)
   * [Configuration for WAR projects](#cfgwar)
  * [Frequently Asked Questions](#faq)
   * [Why I see line breaks in compressed files?](#linebreaks)

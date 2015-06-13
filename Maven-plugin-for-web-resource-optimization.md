@@ -1,7 +1,7 @@
 <img src="http://fractalsoft.de/common/images/speed.png" align="right"/>
  * [Quick introduction](#intro)
   * [Goal of this plugin](#goal)
-  * [Source Maps](#sourcemaps)
+  * [[Source Maps|sourcemaps]]
   * [Data URIs](#datauri)
   * [Plugin setup and simple configuration](#setup)
  * [Dive into configuration details](#cfgdetails)
@@ -33,7 +33,7 @@ Another goal and feature of this Maven plugin is creation of Source Maps and han
 A
 
 <h3 id="datauri">Data URIs</h3>
-Data URIs are an interesting concept on the Web. Read ["Data URIs explained"](http://www.nczonline.net/blog/2009/10/27/data-uris-explained/) please if you don't know what it does mean. Data URIs allow any file to be embedded inline within CSS. This technique allows separate elements such as images to be fetched in a single HTTP request rather than multiple HTTP requests, what can be more efficient. Decreasing the number of requests results in better page performance. "Minimize HTTP requests" is actually the first rule of the ["Yahoo! Exceptional Performance Best Practices"](http://developer.yahoo.com/performance/rules.html), and it specifically mentions data URIs. The plugin allows to embed data URIs for referenced images in style sheets. Data URIs are supported for all modern browsers: Gecko-based (Firefox, SeaMonkey, Camino, etc.), WebKit-based (Safari, Google Chrome), Opera, Konqueror, Internet Explorer 8 and higher. For Internet Explorer 8 data URIs must be smaller than 32 KB. Internet Explorer 9 does not have this 32 KB limitation. IE versions 5-7 lack support of data URIs, but there is MHTML – when you need data URIs in IE7 and under. If you need such support for old IE versions, you can use a command line tool [CSSEmbed](https://github.com/nzakas/cssembed) which can deal with MHTML. This Maven plugin doesn't support MHTML. It's problematic because you need to include CSS files with conditional comments separately - for IE7 and under and all other browsers. How does the conversion to data URIs work?
+Data URIs are an interesting concept on the Web. Read ["Data URIs explained"](http://www.nczonline.net/blog/2009/10/27/data-uris-explained/) please if you don't know what it does mean. Data URIs allow any file to be embedded inline within CSS. This technique allows separate elements such as images to be fetched in a single HTTP request rather than multiple HTTP requests, what can be more efficient. Decreasing the number of requests results in better page performance. "Minimize HTTP requests" is actually the first rule of the ["Yahoo! Exceptional Performance Best Practices"](http://developer.yahoo.com/performance/rules.html), and it specifically mentions data URIs. The plugin allows to embed data URIs for referenced images in style sheets. Data URIs are supported for all modern browsers: Gecko-based (Firefox, SeaMonkey, Camino, etc.), WebKit-based (Safari, Google Chrome), Opera, Konqueror, Internet Explorer 8 and higher. For Internet Explorer 8 data URIs must be smaller than 32 KB. Internet Explorer 9 and higher don't have this 32 KB limitation. How does the conversion to data URIs work?
 Plugin reads the content of CSS files. A special `java.io.Reader` implementation looks for tokens `#{resource[...]}` in CSS files. This is a syntax for image references in JSF 2. Token should start with `#{resource[` and ends with `]}`. The content inside contains image path in JSF syntax. Examples:
 ```css
 .ui-icon-logosmall {
@@ -65,7 +65,7 @@ Maven plugin for resource optimization is available in the Maven Central reposit
     <plugin>
       <groupId>org.primefaces.extensions</groupId>
       <artifactId>resources-optimizer-maven-plugin</artifactId>
-      <version>1.2.0</version>
+      <version>2.0.0</version>
       <executions>
         <execution>
           <id>optimize</id>
@@ -84,7 +84,7 @@ The last released version can be determined by [searching in the Maven Central r
 <plugin>
   <groupId>org.primefaces.extensions</groupId>
   <artifactId>resources-optimizer-maven-plugin</artifactId>
-  <version>1.2.0</version>
+  <version>2.0.0</version>
   <executions>
     <execution>
       <id>optimize</id>
@@ -103,7 +103,7 @@ And that's all in the simplest case. In this case only an input directory is spe
 <plugin>
   <groupId>org.primefaces.extensions</groupId>
   <artifactId>resources-optimizer-maven-plugin</artifactId>
-  <version>1.2.0</version>
+  <version>2.0.0</version>
   <executions>
     <execution>
       <id>optimize</id>
@@ -538,7 +538,7 @@ All comments are removed from the files by default but often it's necessary to p
 To preserve comments in JavaScript file, simply add an `@license` or `@preserve` annotation and the comment block will remain in the compressed output.
 ```javascript
 /**
- * @preserve Copyright 2011 SomeThirdParty.
+ * @preserve Copyright 2015 SomeThirdParty.
  * Here is the full license text and copyright notice for this file.
  */
 ```

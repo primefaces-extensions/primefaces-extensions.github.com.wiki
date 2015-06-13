@@ -12,7 +12,7 @@
   * [Why I see line breaks in compressed files?](#why-i-see-line-breaks-in-compressed-files)
   * [How to preserve comments in compressed files?](#how-to-preserve-comments-in-compressed-files)
   * [How to add a copyright or license comment to an combined file?](#how-to-add-a-copyright-or-license-comment-to-an-combined-file)
-  * [Why does my JavaScript code stop working when I use ADVANCED_OPTIMIZATIONS?](#why-does-my-JavaScript-code-stop-working-when-I-use-ADVANCED_OPTIMIZATIONS)
+  * [Why does my JavaScript code stop working when I use ADVANCED_OPTIMIZATIONS?](#why-does-my-javascript-code-stop-working-when-i-use-advanced_optimizations)
   * [Are there cases where the optimization fails or produces a wrong result?](#are-there-cases-where-the-optimization-fails-or-produces-a-wrong-result)
 
 <h2 id="intro">Quick introduction</h2>
@@ -147,20 +147,323 @@ And that's all in the simplest case. In this case only an input directory is spe
 This sample shows how to overwrite default configuration and work with resources sets. You can overwrite default settings: input directory, compilation level, warning level, behavior in case of warnings, file encoding, files to be included / excluded, aggregation rules and desired suffix for minified resources. See the next section for more details. Resources sets are optional and allows more configuration control. In the example above we have two resources sets. One for JavaScript files and one for CSS files. Each resources set can overwrite (redefine) settings for input directory where files are located, compilation level, warning level, includes, excludes and aggregation rules. The first `resourcesSet` includes JavaScript files except jQuery files which are usally already minified and can't be compressed with ADVANCED_OPTIMIZATIONS at the moment. Therefore, they are excluded. You can exclude single files or entire directories. The second `resourcesSet` compresses CSS files and merges them to one file according to the tag `outputFile`. Merging to one big file is possible from different `resourcesSet` as well. Merged content is always appended to an output file if the file already exists. The configuration above also shows how to enable data URI feature. To enable this feature set `useDataUri` flag to `true`.
 <h2 id="cfgdetails">Dive into configuration details</h2>
 The plugin is highly configurable. The following table gives an overview about all configuration details inside of `configuration` tag. It doesn't cover the configuration of `resourcesSet`.
-<table><tbody><tr><td><strong>Tag</strong></td><td><strong>Type</strong></td><td> <strong>Default value</strong> </td><td> <strong>Description</strong> </td></tr> <tr><td> inputDir </td><td> <tt>File</tt> </td><td> <tt>${project.build.directory}/webapp</tt> </td><td> Input directory. Command-line parameter is "inputDir". </td></tr> <tr><td> compilationLevel </td><td> <tt>String</tt> </td><td> <tt>SIMPLE_OPTIMIZATIONS</tt> </td><td> Compilation level. Possible values are: WHITESPACE_ONLY, SIMPLE_OPTIMIZATIONS, ADVANCED_OPTIMIZATIONS. Command-line parameter is "compilationLevel". </td></tr> <tr><td> warningLevel </td><td> <tt>String</tt> </td><td> <tt>QUIET</tt> </td><td> Warning level. Possible values are: QUIET, DEFAULT, VERBOSE. To understand errors und warnings see <a href="https://developers.google.com/closure/compiler/docs/api-ref" rel="nofollow">this reference</a>. Command-line parameter is "warningLevel". </td></tr> <tr><td> encoding </td><td> <tt>String</tt> </td><td> <tt>UTF-8</tt> </td><td> Encoding to read files. Note: output files are ASCII encoded to avoid issues with proxy-servers. Command-line parameter is "encoding". </td></tr> <tr><td> failOnWarning </td><td> <tt>boolean</tt> </td><td> <tt>false</tt> </td><td> Flag whether this plugin must stop/fail on warnings. </td></tr> <tr><td> suffix </td><td> <tt>String</tt> </td><td> <tt>null</tt> </td><td> Suffix for compressed / aggregated files. </td></tr> <tr><td> useDataUri </td><td> <tt>boolean</tt> </td><td> <tt>false</tt> </td><td> Flag if images referenced in CSS files should be converted to data URIs. </td></tr> <tr><td> includes </td><td> <tt>String[]</tt> </td><td> <tt>{"**/*.css", "**/*.js"}</tt></td><td> Files to be included. Files selectors follow patterns specified in <a href="http://plexus.codehaus.org/plexus-utils/apidocs/org/codehaus/plexus/util/DirectoryScanner.html" rel="nofollow">org.codehaus.plexus.util.DirectoryScanner</a>. </td></tr> <tr><td> excludes </td><td> <tt>String[]</tt> </td><td> <tt>empty array</tt> </td><td> Files to be excluded. Files selectors follow patterns specified in <a href="http://plexus.codehaus.org/plexus-utils/apidocs/org/codehaus/plexus/util/DirectoryScanner.html" rel="nofollow">org.codehaus.plexus.util.DirectoryScanner</a>. </td></tr> <tr><td> aggregations </td><td> <tt>Aggregation[]</tt> </td><td> <tt>null</tt> </td><td> Aggregations describing configurations how the files have to be aggregated to one big file (outputFile mode, s. below) or less files (subDirMode mode, s. below). </td></tr> <tr><td> resourcesSets </td><td> <tt>List&lt;ResourcesSet&gt;</tt> </td><td> <tt>null</tt> </td><td> List of resource sets describing resources to be processed (s. below) </td></tr> </tbody></table>
+<table>
+    <tbody>
+        <tr>
+            <td>
+                <strong>Tag</strong>
+            </td>
+            <td>
+                <strong>Type</strong>
+            </td>
+            <td>
+                <strong>Default value</strong>
+            </td>
+            <td>
+                <strong>Description</strong>
+            </td>
+        </tr>
+        <tr>
+            <td>inputDir</td>
+            <td>
+                <tt>File</tt>
+            </td>
+            <td>
+                <tt>${project.build.directory}/webapp</tt>
+            </td>
+            <td>Input directory. Command-line parameter is "inputDir".</td>
+        </tr>
+        <tr>
+            <td>compilationLevel</td>
+            <td>
+                <tt>String</tt>
+            </td>
+            <td>
+                <tt>SIMPLE_OPTIMIZATIONS</tt>
+            </td>
+            <td>Compilation level. Possible values are: WHITESPACE_ONLY, SIMPLE_OPTIMIZATIONS, ADVANCED_OPTIMIZATIONS. Command-line parameter is "compilationLevel".</td>
+        </tr>
+        <tr>
+            <td>warningLevel</td>
+            <td>
+                <tt>String</tt>
+            </td>
+            <td>
+                <tt>QUIET</tt>
+            </td>
+            <td>Warning level. Possible values are: QUIET, DEFAULT, VERBOSE. To understand errors und warnings see
+                <a href="https://developers.google.com/closure/compiler/docs/api-ref" rel="nofollow">this reference</a>. Command-line parameter is "warningLevel".
+            </td>
+        </tr>
+        <tr>
+            <td>encoding</td>
+            <td>
+                <tt>String</tt>
+            </td>
+            <td>
+                <tt>UTF-8</tt>
+            </td>
+            <td>Encoding to read files. Note: output files are ASCII encoded to avoid issues with proxy-servers. Command-line parameter is "encoding".</td>
+        </tr>
+        <tr>
+            <td>failOnWarning</td>
+            <td>
+                <tt>boolean</tt>
+            </td>
+            <td>
+                <tt>false</tt>
+            </td>
+            <td>Flag whether this plugin must stop/fail on warnings.</td>
+        </tr>
+        <tr>
+            <td>suffix</td>
+            <td>
+                <tt>String</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>Suffix for compressed / aggregated files.</td>
+        </tr>
+        <tr>
+            <td>useDataUri</td>
+            <td>
+                <tt>boolean</tt>
+            </td>
+            <td>
+                <tt>false</tt>
+            </td>
+            <td>Flag if images referenced in CSS files should be converted to data URIs.</td>
+        </tr>
+        <tr>
+            <td>includes</td>
+            <td>
+                <tt>String[]</tt>
+            </td>
+            <td>
+                <tt>{"**/*.css", "**/*.js"}</tt>
+            </td>
+            <td>Files to be included. Files selectors follow patterns specified in
+                <a href="http://plexus.codehaus.org/plexus-utils/apidocs/org/codehaus/plexus/util/DirectoryScanner.html" rel="nofollow">org.codehaus.plexus.util.DirectoryScanner</a>.
+            </td>
+        </tr>
+        <tr>
+            <td>excludes</td>
+            <td>
+                <tt>String[]</tt>
+            </td>
+            <td>
+                <tt>empty array</tt>
+            </td>
+            <td>Files to be excluded. Files selectors follow patterns specified in
+                <a href="http://plexus.codehaus.org/plexus-utils/apidocs/org/codehaus/plexus/util/DirectoryScanner.html" rel="nofollow">org.codehaus.plexus.util.DirectoryScanner</a>.
+            </td>
+        </tr>
+        <tr>
+            <td>aggregations</td>
+            <td>
+                <tt>Aggregation[]</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>Aggregations describing configurations how the files have to be aggregated to one big file (outputFile mode, s. below) or less files (subDirMode mode, s. below).</td>
+        </tr>
+        <tr>
+            <td>resourcesSets</td>
+            <td>
+                <tt>List&lt;ResourcesSet&gt;</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>List of resource sets describing resources to be processed (s. below)</td>
+        </tr>
+    </tbody>
+</table>
 The next table gives an overview about all configuration details inside of `resourcesSet` tag. `resourcesSet` contains of couple of the identical configuration parameters as in `configuration` tag. Consider the following rules please. 
 
 1. If the same parameter was configured in `configuration` directly, the value of this parameter in `resourcesSet` takes precedence (overwrites the corresponding value in `configuration`).
 2. If a parameter is missing in `resourcesSet`, the value of the corresponding parameter in `configuration` will be taken.
 
-<table><tbody><tr><td> <strong>Tag</strong> </td><td> <strong>Type</strong> </td><td> <strong>Default value</strong> </td><td> <strong>Description</strong> </td></tr> <tr><td> inputDir </td><td> <tt>File</tt> </td><td> <tt>null</tt> </td><td> Input directory for this resource set. </td></tr> <tr><td> compilationLevel </td><td> <tt>String</tt> </td><td> <tt>null</tt> </td><td> Compilation level. Possible values are: WHITESPACE_ONLY, SIMPLE_OPTIMIZATIONS, ADVANCED_OPTIMIZATIONS. </td></tr> <tr><td> warningLevel </td><td> <tt>String</tt> </td><td> <tt>null</tt> </td><td> Warning level. Possible values are: QUIET, DEFAULT, VERBOSE. To understand errors und warnings see <a href="http://code.google.com/intl/en/closure/compiler/docs/error-ref.html" rel="nofollow">this reference</a>. </td></tr> <tr><td> useDataUri </td><td> <tt>boolean</tt> </td><td> <tt>false</tt> </td><td> Flag if images referenced in CSS files should be converted to data URIs. </td></tr> <tr><td> includes </td><td> <tt>String[]</tt> </td><td> <tt>null</tt> </td><td> Files to be included. Files selectors follow patterns specified in <a href="http://plexus.codehaus.org/plexus-utils/apidocs/org/codehaus/plexus/util/DirectoryScanner.html" rel="nofollow">org.codehaus.plexus.util.DirectoryScanner</a>. </td></tr> <tr><td> excludes </td><td> <tt>String[]</tt> </td><td> <tt>null</tt> </td><td> Files to be excluded. Files selectors follow patterns specified in <a href="http://plexus.codehaus.org/plexus-utils/apidocs/org/codehaus/plexus/util/DirectoryScanner.html" rel="nofollow">org.codehaus.plexus.util.DirectoryScanner</a>. </td></tr> <tr><td> aggregations </td><td> <tt>Aggregation[]</tt> </td><td> <tt>null</tt> </td><td> Aggregations describing configurations how the files have to be aggregated to one big file (outputFile mode, s. below) or less files (subDirMode mode, s. below). </td></tr> </tbody></table>
+<table>
+    <tbody>
+        <tr>
+            <td>
+                <strong>Tag</strong>
+            </td>
+            <td>
+                <strong>Type</strong>
+            </td>
+            <td>
+                <strong>Default value</strong>
+            </td>
+            <td>
+                <strong>Description</strong>
+            </td>
+        </tr>
+        <tr>
+            <td>inputDir</td>
+            <td>
+                <tt>File</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>Input directory for this resource set.</td>
+        </tr>
+        <tr>
+            <td>compilationLevel</td>
+            <td>
+                <tt>String</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>Compilation level. Possible values are: WHITESPACE_ONLY, SIMPLE_OPTIMIZATIONS, ADVANCED_OPTIMIZATIONS.</td>
+        </tr>
+        <tr>
+            <td>warningLevel</td>
+            <td>
+                <tt>String</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>Warning level. Possible values are: QUIET, DEFAULT, VERBOSE. To understand errors und warnings see
+                <a href="http://code.google.com/intl/en/closure/compiler/docs/error-ref.html" rel="nofollow">this reference</a>.
+            </td>
+        </tr>
+        <tr>
+            <td>useDataUri</td>
+            <td>
+                <tt>boolean</tt>
+            </td>
+            <td>
+                <tt>false</tt>
+            </td>
+            <td>Flag if images referenced in CSS files should be converted to data URIs.</td>
+        </tr>
+        <tr>
+            <td>includes</td>
+            <td>
+                <tt>String[]</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>Files to be included. Files selectors follow patterns specified in
+                <a href="http://plexus.codehaus.org/plexus-utils/apidocs/org/codehaus/plexus/util/DirectoryScanner.html" rel="nofollow">org.codehaus.plexus.util.DirectoryScanner</a>.
+            </td>
+        </tr>
+        <tr>
+            <td>excludes</td>
+            <td>
+                <tt>String[]</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>Files to be excluded. Files selectors follow patterns specified in
+                <a href="http://plexus.codehaus.org/plexus-utils/apidocs/org/codehaus/plexus/util/DirectoryScanner.html" rel="nofollow">org.codehaus.plexus.util.DirectoryScanner</a>.
+            </td>
+        </tr>
+        <tr>
+            <td>aggregations</td>
+            <td>
+                <tt>Aggregation[]</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>Aggregations describing configurations how the files have to be aggregated to one big file (outputFile mode, s. below) or less files (subDirMode mode, s. below).</td>
+        </tr>
+    </tbody>
+</table>
 
 The next table gives an overview about all configuration details inside of `aggregation` tag. The same rules as above for duplicated / missing configuration parameters are valid. 
 
 1. If the same parameter was configured in `resourcesSet` or `configuration` directly, the value of this parameter in `resourcesSet` or `configuration` takes precedence. 
 2. If a parameter is missing in `aggregation`, the value of the corresponding parameter in `resourcesSet` or `configuration` will be taken.
 
-<table><tbody><tr><td> <strong>Tag</strong> </td><td> <strong>Type</strong> </td><td> <strong>Default value</strong> </td><td> <strong>Description</strong> </td></tr> <tr><td> inputDir </td><td> <tt>File</tt> </td><td> <tt>null</tt> </td><td> Input directory for this aggregation. This allows to define different directories to aggregate compressed and not compressed files simultaneously, at the same time. This makes sense if you have "production" and "development" modes and would like to use uncompressed files in the "development" mode. Uncompressed files can be better debugged and produce better error messages. See the next section with examples how to do such configuration. </td></tr> <tr><td> subDirMode </td><td> <tt>boolean</tt> </td><td> <tt>false</tt> </td><td> Aggregation per sub-folder. Names of aggregated files should be the same as their folder names where they are placed. Files are aggregated in the lexicographic order. If you want to aggregate files in the pre-defined order, you shoud give all files proper names. It's a good practice to use prefixes to sort them lexicographically. E.g. 0-firstfile.js, 1-seconfile.js, 2-thirdfile.js. See the next section with examples how to do such configuration. </td></tr> <tr><td> removeIncluded </td><td> <tt>boolean</tt> </td><td> <tt>true</tt> </td><td> Flag whether included original files must be removed. </td></tr> <tr><td> withoutCompress </td><td> <tt>boolean</tt> </td><td> <tt>false</tt> </td><td> Flag whether included files must be compressed or not. </td></tr> <tr><td> outputFile </td><td> <tt>File</tt> </td><td> <tt>null</tt> </td><td> Output file for aggregation to one big file. </td></tr> <tr><td> prependedFile </td><td> <tt>File</tt> </td><td> <tt>null</tt> </td><td> File to be prepended to the aggregated file. </td></tr> </tbody></table>
+<table>
+    <tbody>
+        <tr>
+            <td>
+                <strong>Tag</strong>
+            </td>
+            <td>
+                <strong>Type</strong>
+            </td>
+            <td>
+                <strong>Default value</strong>
+            </td>
+            <td>
+                <strong>Description</strong>
+            </td>
+        </tr>
+        <tr>
+            <td>inputDir</td>
+            <td>
+                <tt>File</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>Input directory for this aggregation. This allows to define different directories to aggregate compressed and not compressed files simultaneously, at the same time. This makes sense if you have "production" and "development" modes and would like to use uncompressed files in the "development" mode. Uncompressed files can be better debugged and produce better error messages. See the next section with examples how to do such configuration.</td>
+        </tr>
+        <tr>
+            <td>subDirMode</td>
+            <td>
+                <tt>boolean</tt>
+            </td>
+            <td>
+                <tt>false</tt>
+            </td>
+            <td>Aggregation per sub-folder. Names of aggregated files should be the same as their folder names where they are placed. Files are aggregated in the lexicographic order. If you want to aggregate files in the pre-defined order, you shoud give all files proper names. It's a good practice to use prefixes to sort them lexicographically. E.g. 0-firstfile.js, 1-seconfile.js, 2-thirdfile.js. See the next section with examples how to do such configuration.</td>
+        </tr>
+        <tr>
+            <td>removeIncluded</td>
+            <td>
+                <tt>boolean</tt>
+            </td>
+            <td>
+                <tt>true</tt>
+            </td>
+            <td>Flag whether included original files must be removed.</td>
+        </tr>
+        <tr>
+            <td>withoutCompress</td>
+            <td>
+                <tt>boolean</tt>
+            </td>
+            <td>
+                <tt>false</tt>
+            </td>
+            <td>Flag whether included files must be compressed or not.</td>
+        </tr>
+        <tr>
+            <td>outputFile</td>
+            <td>
+                <tt>File</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>Output file for aggregation to one big file.</td>
+        </tr>
+        <tr>
+            <td>prependedFile</td>
+            <td>
+                <tt>File</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>File to be prepended to the aggregated file.</td>
+        </tr>
+    </tbody>
+</table>
 
 `subDirMode` is probably one of the most benefits of this plugin for modular software. Resources of each module can be optimized separately in an easy way. It makes sense e.g. for component / widget development. Developers can write their scripts / cascading style sheets well-arranged and as much as they want (for better maintenance) - all files will be combined during project build. Web pages should reference combined files from the start of course.
 <h2 id="cfgex">Configuration examples</h2>

@@ -309,6 +309,16 @@ The plugin is highly configurable. The following table gives an overview about a
             <td>Aggregations describing configurations how the files have to be aggregated to one big file (outputFile mode, s. below) or less files (subDirMode mode, s. below).</td>
         </tr>
         <tr>
+            <td>sourceMap</td>
+            <td>
+                <tt>SourceMap</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>Configuration of the source map for all resource sets. See more details below.</td>
+        </tr>
+        <tr>
             <td>resourcesSets</td>
             <td>
                 <tt>List&lt;ResourcesSet&gt;</tt>
@@ -417,13 +427,24 @@ The next table gives an overview about all configuration details inside of `reso
             </td>
             <td>Aggregations describing configurations how the files have to be aggregated to one big file (outputFile mode, s. below) or less files (subDirMode mode, s. below).</td>
         </tr>
+        <tr>
+            <td>sourceMap</td>
+            <td>
+                <tt>SourceMap</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>Configuration of the source map for this resource set. See more details below.</td>
+        </tr>
     </tbody>
 </table>
 
-The next table gives an overview about all configuration details inside of `aggregation` tag. The same rules as above for duplicated / missing configuration parameters are valid. 
+The next table gives an overview about all configuration details inside of `aggregation` tag. The rules for duplicated / missing configuration parameters are: 
 
-1. If the same parameter was configured in `resourcesSet` or `configuration` directly, the value of this parameter in `resourcesSet` or `configuration` takes precedence. 
-2. If a parameter is missing in `aggregation`, the value of the corresponding parameter in `resourcesSet` or `configuration` will be taken.
+1. If a parameter is missing in `aggregation`, the value of the corresponding parameter in `resourcesSet` will be taken into account.
+2. If a parameter is missing in `resourcesSet`, the value of the corresponding parameter in `configuration` will be taken into account.
+3. If the same parameter was configured in `resourcesSet` and `configuration`, the value of this parameter in `resourcesSet` takes precedence.
 
 <table>
     <tbody>
@@ -505,6 +526,90 @@ The next table gives an overview about all configuration details inside of `aggr
 </table>
 
 `subDirMode` is probably one of the most benefits of this plugin for modular software. Resources of each module can be optimized separately in an easy way. It makes sense e.g. for component / widget development. Developers can write their scripts / cascading style sheets well-arranged and as much as they want (for better maintenance) - all files will be combined during project build. Web pages should reference combined files from the start of course.
+
+The `sourceMap` tag consists of 5 possible sub tags which are listed below. The rules for duplicated / missing configuration parameters are the same as described above: 
+
+1. If a parameter is missing in `sourceMap` configured for `resourcesSet`, the value of the corresponding parameter in `configuration` will be taken into account.
+2. If the same parameter was configured in `resourcesSet` and `configuration`, the value of this parameter in `resourcesSet` takes precedence.
+
+<table>
+    <tbody>
+        <tr>
+            <td>
+                <strong>Tag</strong>
+            </td>
+            <td>
+                <strong>Type</strong>
+            </td>
+            <td>
+                <strong>Default value</strong>
+            </td>
+            <td>
+                <strong>Description</strong>
+            </td>
+        </tr>
+        <tr>
+            <td>create</td>
+            <td>
+                <tt>boolean</tt>
+            </td>
+            <td>
+                <tt>false</tt>
+            </td>
+            <td>
+                Boolean flag if the source map should be created.
+            </td>
+        </tr>
+        <tr>
+            <td>sourceMapRoot</td>
+            <td>
+                <tt>String</tt>
+            </td>
+            <td>
+                <tt>null</tt>
+            </td>
+            <td>
+               Path to the location of source maps and original source files. The path is prepended to the file name in the source mapping URL declaration <tt>//# sourceMappingURL</tt> which is appended to all minified files of corresponding resource set. The default value <tt>null</tt> means nothing will be prepended.
+            </td>
+        </tr>
+        <tr>
+            <td>outputDir</td>
+            <td>
+                <tt>String</tt>
+            </td>
+            <td>
+                <tt>${project.build.directory}/sourcemap/</tt>
+            </td>
+            <td>
+               Output directory for created source maps and original source files.
+            </td>
+        </tr>
+        <tr>
+            <td>detailLevel</td>
+            <td>
+                <tt>String</tt>
+            </td>
+            <td>
+                <tt>V3</tt>
+            </td>
+            <td>
+               Source maps details level as Enum name. See <a href="https://github.com/google/closure-compiler/blob/master/src/com/google/javascript/jscomp/SourceMap.java" rel="nofollow">com.google.javascript.jscomp.SourceMap.DetailLevel</a>.
+            </td>
+        </tr>
+        <tr>
+            <td>format</td>
+            <td>
+                <tt>String</tt>
+            </td>
+            <td>
+                <tt>ALL</tt>
+            </td>
+            <td>
+               Source maps format as Enum name. See <a href="https://github.com/google/closure-compiler/blob/master/src/com/google/javascript/jscomp/SourceMap.java" rel="nofollow">com.google.javascript.jscomp.SourceMap.Format</a>.
+            </td>
+        </tr>
+    </tbody>
+</table>
 
 <h2 id="cfgex">Configuration examples</h2>
 Configuration examples demonstrate several common use cases.

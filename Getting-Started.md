@@ -1,14 +1,15 @@
-* [Dependencies](#deps)
- * [Maven users](#mavenusers)
- * [Other users](#otherusers)
-* [Build from source](#buildsource)
+* [Dependencies](#dependencies)
+ * [Maven users](#maven-users)
+ * [Other users](#other-users)
+* [Build from source](#build-from-source)
  * [Prerequisites](#prerequisites)
- * [Clone and run it](#cloneandrun)
-* [Using in facelets](#facelets)
-* [Configuration](#config)
+ * [Clone and run it](#clone-and-run-it)
+* [Using in facelets](#using-in-facelets)
+* [Configuration](#configuration)
  * [Compressed vs. uncompressed resources](#resource_comp)
 
 <h2 id="deps">Dependencies</h2>
+
 <h3 id="mavenusers">Maven users</h3>
 No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Extensions project is available in the Maven Central repository. The last released version can be determined by [searching in the Maven Central repository](http://search.maven.org/#search|ga|1|primefaces-extensions). Add this dependency to your `pom.xml`.
 ```xml
@@ -116,6 +117,7 @@ New snapshots and releases are uploaded to the [public Sonatype's repository](ht
 ```
 
 <h2 id="buildsource">Build from source</h2>
+
 <h3 id="prerequisites">Prerequisites</h3>
 * Install Git as described in the [Pro Git book](http://git-scm.com/book/en/Getting-Started-Installing-Git).
 * Install [Maven 2 or 3](http://maven.apache.org/) if you don't have it as this project is a Maven based project.
@@ -185,7 +187,10 @@ You are done. You can use PrimeFaces Extensions as follows:
 </html>
 ```
 <h2 id="config">Configuration</h2>
+
 <h3 id="resource_comp">Compressed vs. uncompressed resources</h3>
+
+<h4>Before 3.2.0 release</h4>
 Resources (CSS, JavaScript files) in the delivered JAR files are compressed and uncompressed. PrimeFaces Extensions streams down compressed resources for the JSF ProjectStage "Production" and it streams down uncompressed resources for the ProjectStage "Development". This allows to debug resources and report issues more efficient. JSF ProjectStage can be configured in `web.xml` by context parameter `javax.faces.PROJECT_STAGE`. It's also possible to use compressed resources with the ProjectStage "Development". In this case you need to have a special configuration parameter in `web.xml`.
 ```xml
 <context-param>
@@ -196,3 +201,6 @@ Resources (CSS, JavaScript files) in the delivered JAR files are compressed and 
 </context-param>
 ```
 Default value of the parameter `org.primefaces.extensions.DELIVER_UNCOMPRESSED_RESOURCES` is `true`.
+
+<h4>3.2.0 release or higher</h4>
+Uncompressed resources are not delivered within the JAR file anymore. We use the source map approach for debug purpose described on <a href="https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/Maven-plugin-for-web-resource-optimization">this page</a>.

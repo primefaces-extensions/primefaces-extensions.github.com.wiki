@@ -181,7 +181,7 @@ The source map `timeline.js.map` has the content:
     "names":["links","google","undefined","Array","prototype","indexOf","Array.prototype.indexOf",...]
 }
 ```
-If the development tools has identified that the source map is available, it will be fetched along with referenced uncompressed source file `timeline.source.js`. The source file appears in the development tools, you can set breakpoint(s) and debug it.
+If the browser development tools has identified that the source map is available, it will be fetched along with referenced uncompressed source file `timeline.source.js`. The source file appears in the development tools, you can set breakpoint(s) and debug it.
 
 <h2 id="cfgdetails">Dive into configuration details</h2>
 The plugin is highly configurable. The following table gives an overview about all configuration details inside of `configuration` tag. It doesn't cover the configuration of `resourcesSet`.
@@ -505,10 +505,12 @@ The next table gives an overview about all configuration details inside of `aggr
 </table>
 
 `subDirMode` is probably one of the most benefits of this plugin for modular software. Resources of each module can be optimized separately in an easy way. It makes sense e.g. for component / widget development. Developers can write their scripts / cascading style sheets well-arranged and as much as they want (for better maintenance) - all files will be combined during project build. Web pages should reference combined files from the start of course.
+
 <h2 id="cfgex">Configuration examples</h2>
 Configuration examples demonstrate several common use cases.
+
 <h3 id="cfgjar">Configuration for JAR projects</h3>
- If you provide web resources in a JAR file as this JSF component libraries typically do, you can configure this plugin as shown below.
+If you provide web resources in a JAR file as e.g. JSF component libraries typically do, you can configure this plugin as shown below.
 ```xml
 <configuration>
   <inputDir>${project.build.directory}/classes/META-INF/resources/primefaces</inputDir>

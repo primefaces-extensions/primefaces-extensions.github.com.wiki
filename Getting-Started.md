@@ -6,7 +6,9 @@
  * [Clone and run it](#clone-and-run-it)
 * [Using in facelets](#using-in-facelets)
 * [Configuration](#configuration)
- * [Compressed vs. uncompressed resources](#resource_comp)
+ * [Compressed vs. uncompressed resources](#compressed-vs-uncompressed-resources)
+  * [Before 3.2.0 release](#before-3.2.0-release)
+  * [Release 3.2.0 or higher](#release-3.2.0-or-higher)
 
 <h2 id="deps">Dependencies</h2>
 
@@ -202,5 +204,5 @@ Resources (CSS, JavaScript files) in the delivered JAR files are compressed and 
 ```
 Default value of the parameter `org.primefaces.extensions.DELIVER_UNCOMPRESSED_RESOURCES` is `true`.
 
-<h4>3.2.0 release or higher</h4>
+<h4>Release 3.2.0 or higher</h4>
 Uncompressed resources are not delivered within the JAR file anymore. We use the source map approach for debug purpose described on <a href="https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/Maven-plugin-for-web-resource-optimization">this page</a>.

@@ -5,6 +5,10 @@
   * [Data URIs](#data-uris)
   * [Plugin setup and simple configuration](#plugin-setup-and-simple-configuration)
  * [Dive into configuration details](#dive-into-configuration-details)
+  * [Configuration tag](#configuration-tag)
+  * [ResourcesSet tag](#resourcesset-tag)
+  * [Aggregation tag](#aggregation-tag)
+  * [SourceMap tag](#sourcemap-tag)
  * [Configuration examples](#configuration-examples)
   * [Configuration for JAR projects](#configuration-for-jar-projects)
   * [Configuration for WAR projects](#configuration-for-war-projects)
@@ -184,7 +188,10 @@ The source map `timeline.js.map` has the content:
 If the browser development tools has identified that the source map is available, it will be fetched along with referenced uncompressed source file `timeline.source.js`. The source file appears in the development tools, you can set breakpoint(s) and debug it. Note: the value of the `create` tag can be set to `false` for development and to `true` for release via a Maven property.
 
 <h2 id="cfgdetails">Dive into configuration details</h2>
-The plugin is highly configurable. The following table gives an overview about all configuration details inside of `configuration` tag. It doesn't cover the configuration of `resourcesSet`.
+The plugin is highly configurable.
+
+<h3 id="cfgtag">Configuration tag</h3>
+The following table gives an overview about all configuration details inside of `configuration` tag. It doesn't cover the configuration of `resourcesSet`.
 
 <table>
     <tbody>
@@ -330,10 +337,12 @@ The plugin is highly configurable. The following table gives an overview about a
         </tr>
     </tbody>
 </table>
-The next table gives an overview about all configuration details inside of `resourcesSet` tag. `resourcesSet` contains of couple of the identical configuration parameters as in `configuration` tag. Consider the following rules please. 
+
+<h3 id="ressettag">ResourcesSet tag</h3>
+The next table gives an overview about all configuration details inside of `resourcesSet` tag. `resourcesSet` contains of couple of the identical configuration parameters as in `configuration` tag. Consider the following rules please.
 
 1. If the same parameter was configured in `configuration` directly, the value of this parameter in `resourcesSet` takes precedence (overwrites the corresponding value in `configuration`).
-2. If a parameter is missing in `resourcesSet`, the value of the corresponding parameter in `configuration` will be taken.
+2. If a parameter is missing in `resourcesSet`, the value of the corresponding parameter in `configuration` will be taken into account.
 
 <table>
     <tbody>
@@ -440,6 +449,7 @@ The next table gives an overview about all configuration details inside of `reso
     </tbody>
 </table>
 
+<h3 id="aggrtag">Aggregation tag</h3>
 The next table gives an overview about all configuration details inside of `aggregation` tag. The rules for duplicated / missing configuration parameters are: 
 
 1. If a parameter is missing in `aggregation`, the value of the corresponding parameter in `resourcesSet` will be taken into account.
@@ -527,6 +537,7 @@ The next table gives an overview about all configuration details inside of `aggr
 
 `subDirMode` is probably one of the most benefits of this plugin for modular software. Resources of each module can be optimized separately in an easy way. It makes sense e.g. for component / widget development. Developers can write their scripts / cascading style sheets well-arranged and as much as they want (for better maintenance) - all files will be combined during project build. Web pages should reference combined files from the start of course.
 
+<h3 id="smaptag">SourceMap tag</h3>
 The `sourceMap` tag consists of 5 possible sub tags which are listed below. The rules for duplicated / missing configuration parameters are the same as described above: 
 
 1. If a parameter is missing in `sourceMap` configured for `resourcesSet`, the value of the corresponding parameter in `configuration` will be taken into account.

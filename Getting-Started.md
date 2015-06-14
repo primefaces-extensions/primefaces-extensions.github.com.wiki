@@ -7,8 +7,6 @@
 * [Using in facelets](#using-in-facelets)
 * [Configuration](#configuration)
  * [Compressed vs. uncompressed resources](#compressed-vs-uncompressed-resources)
-  * [Before 3.2.0 release](#before-3.2.0-release)
-  * [Release 3.2.0 or higher](#release-3.2.0-or-higher)
 
 <h2 id="deps">Dependencies</h2>
 

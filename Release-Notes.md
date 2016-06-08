@@ -1,3 +1,6 @@
+* **08.06.2016 Release 6.0.0, PrimeFaces Extensions.**
+ * Main release, built on top of PrimeFaces 6.0.0
+ * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A6.0.0+is%3Aclosed).
 * **25.10.2015 Release 4.0.0, PrimeFaces Extensions.**
  * Maintenance release, built on top of PrimeFaces 5.3
  * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=milestone%3A4.0.0+is%3Aclosed).

@@ -69,7 +69,7 @@ Maven plugin for resource optimization is available in the Maven Central reposit
     <plugin>
       <groupId>org.primefaces.extensions</groupId>
       <artifactId>resources-optimizer-maven-plugin</artifactId>
-      <version>2.0.0</version>
+      <version>2.1.0</version>
       <executions>
         <execution>
           <id>optimize</id>
@@ -88,7 +88,7 @@ The last released version can be determined by [searching in the Maven Central r
 <plugin>
   <groupId>org.primefaces.extensions</groupId>
   <artifactId>resources-optimizer-maven-plugin</artifactId>
-  <version>2.0.0</version>
+  <version>2.1.0</version>
   <executions>
     <execution>
       <id>optimize</id>
@@ -109,7 +109,7 @@ The more complex use case is shown below.
 <plugin>
   <groupId>org.primefaces.extensions</groupId>
   <artifactId>resources-optimizer-maven-plugin</artifactId>
-  <version>2.0.0</version>
+  <version>2.1.0</version>
   <executions>
     <execution>
       <id>optimize</id>
@@ -157,7 +157,7 @@ The next example demonstrates simple settings for source map configuration.
 <plugin>
     <groupId>org.primefaces.extensions</groupId>
     <artifactId>resources-optimizer-maven-plugin</artifactId>
-    <version>2.0.0</version>
+    <version>2.1.0</version>
     <configuration>
         <sourceMap>
             <create>true</create>

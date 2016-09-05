@@ -124,6 +124,8 @@ The more complex use case is shown below.
     <failOnWarning>true</failOnWarning>
     <suffix>-min</suffix>
     <useDataUri>true</useDataUri>
+    <languageIn>ECMASCRIPT6</languageIn>
+    <languageOut>ECMASCRIPT3</languageOut>
     <resourcesSets>
       <resourcesSet>
         <inputDir>${project.build.directory}/your_resource_directory_for_js_files</inputDir>
@@ -150,7 +152,7 @@ The more complex use case is shown below.
   </configuration>        
 </plugin>
 ```
-This sample shows how to overwrite default configuration and work with resources sets. You can overwrite default settings: input directory, compilation level, warning level, behavior in case of warnings, file encoding, files to be included / excluded, aggregation rules and desired suffix for minified resources. See the next section for more details. Resources sets are optional and allows more configuration control. In the example above we have two resources sets. One for JavaScript files and one for CSS files. Each resources set can overwrite (redefine) settings for input directory where files are located, compilation level, warning level, includes, excludes and aggregation rules. The first `resourcesSet` includes JavaScript files except jQuery files which are usally already minified and can't be compressed with `ADVANCED_OPTIMIZATIONS` at the moment. Therefore, they are excluded. You can exclude single files or entire directories. The second `resourcesSet` compresses CSS files and merges them to one file according to the tag `outputFile`. Merging to one big file is possible from different `resourcesSet` as well. Merged content is always appended to an output file if the file already exists. The configuration above also shows how to enable data URI feature. To enable this feature set `useDataUri` flag to `true`.
+This sample shows how to overwrite default configuration and work with resources sets. You can overwrite default settings: input directory, compilation level, warning level, behavior in case of warnings, file encoding, files to be included / excluded, aggregation rules, javascript language specifications and desired suffix for minified resources. See the next section for more details. Resources sets are optional and allows more configuration control. In the example above we have two resources sets. One for JavaScript files and one for CSS files. Each resources set can overwrite (redefine) settings for input directory where files are located, compilation level, warning level, includes, excludes and aggregation rules. The first `resourcesSet` includes JavaScript files except jQuery files which are usally already minified and can't be compressed with `ADVANCED_OPTIMIZATIONS` at the moment. Therefore, they are excluded. You can exclude single files or entire directories. The second `resourcesSet` compresses CSS files and merges them to one file according to the tag `outputFile`. Merging to one big file is possible from different `resourcesSet` as well. Merged content is always appended to an output file if the file already exists. The configuration above also shows how to enable data URI feature. To enable this feature set `useDataUri` flag to `true`.
 
 The next example demonstrates simple settings for source map configuration. 
 ```xml
@@ -334,6 +336,26 @@ The plugin is highly configurable. The following table gives an overview about a
             </td>
             <td>List of resource sets describing resources to be processed (s. below)</td>
         </tr>
+        <tr>
+           <td>languageIn</td>
+           <td>
+               <tt>String</tt>
+           </td>
+           <td>
+               <tt>ECMASCRIPT3</tt>
+           </td>
+           <td>Sets what language spec that input javascript sources conform. Options: ECMASCRIPT3, ECMASCRIPT5, ECMASCRIPT5_STRICT, ECMASCRIPT6, ECMASCRIPT6_STRICT, ECMASCRIPT6_TYPED</td>
+       </tr>
+       <tr>
+          <td>languageOut</td>
+          <td>
+              <tt>String</tt>
+          </td>
+          <td>
+              <tt>NO_TRANSPILE</tt>
+          </td>
+          <td>Sets what language spec the output javascript should conform to. Options: ECMASCRIPT3, ECMASCRIPT5, ECMASCRIPT5_STRICT, ECMASCRIPT6_TYPED</td>
+      </tr>
     </tbody>
 </table>
 

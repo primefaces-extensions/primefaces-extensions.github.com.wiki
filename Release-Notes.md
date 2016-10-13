@@ -1,3 +1,4 @@
+* **13.10.2016 Release 2.2.0, Resources Optimizer Maven plugin.**
 * **28.08.2016 Release 2.1.0, Resources Optimizer Maven plugin.**
  * Support for ECMAScript 6 (ES2015)
 * **08.06.2016 Release 6.0.0, PrimeFaces Extensions.**

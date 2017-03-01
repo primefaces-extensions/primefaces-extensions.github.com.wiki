@@ -159,6 +159,17 @@ PrimeFacesExt.locales.TimePicker['pt_BR'] = {
     deselectButtonText: 'Limpar seleção'
 };
 ```
+* Portuguese (Portugal)
+```javascript
+PrimeFacesExt.locales.TimePicker['pt_PT'] = {
+    hourText: 'Horas',
+    minuteText: 'Minutos',
+    amPmText: ['AM', 'PM'],
+    closeButtonText: 'Fechar',
+    nowButtonText: 'Agora',
+    deselectButtonText: 'Anular a selecção'
+};
+```
 <h2 id="timeline">Timeline component</h2>
 * English
 ```javascript
@@ -261,6 +272,21 @@ PrimeFacesExt.locales.Timeline['pt_BR'] = {
     'ZOOM_OUT': "Diminuir zoom",
     'MOVE_LEFT': "Mover esquerda",
     'MOVE_RIGHT': "Mover direita",
+    'NEW': "Novo",
+    'CREATE_NEW_EVENT': "Criar novo evento"
+};
+```
+* Portuguese (Portugal)
+```javascript
+PrimeFacesExt.locales.Timeline['pt_PT'] = {
+    'MONTHS': ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"],
+    'MONTHS_SHORT': ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"],
+    'DAYS': ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"],
+    'DAYS_SHORT': ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"],
+    'ZOOM_IN': "Aumentar zoom",
+    'ZOOM_OUT': "Diminuir zoom",
+    'MOVE_LEFT': "Mover para esquerda",
+    'MOVE_RIGHT': "Mover para direita",
     'NEW': "Novo",
     'CREATE_NEW_EVENT': "Criar novo evento"
 };

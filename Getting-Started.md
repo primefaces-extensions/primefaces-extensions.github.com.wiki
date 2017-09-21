@@ -11,7 +11,8 @@
 <h2 id="deps">Dependencies</h2>
 
 <h3 id="mavenusers">Maven users</h3>
-No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Extensions project is available in the Maven Central repository. The last released version can be determined by [searching in the Maven Central repository](http://search.maven.org/#search|ga|1|primefaces-extensions). Add this dependency to your `pom.xml`.
+
+No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Extensions project is available in the Maven Central repository. The last released version can be determined by [searching in the Maven Central repository](http://search.maven.org).  Add this dependency to your `pom.xml`.
 ```xml
 <dependencies>
     ...    
@@ -60,8 +61,10 @@ If you plan to use CKEditor or CodeMirror components, add necessary dependencies
     <version>6.1.1</version>
 </dependency>
 ```
+
 Such resources are placed in separate JAR files because they are really big and optional. We have decided to keep the core JAR file for PrimeFaces Extensions lightweight.
 For the Exporter component, the following additional dependencies are required.Also we need to add few exclusions which are not required for PDF Exporter.  
+
 ```xml
 <dependency>
     <groupId>com.lowagie</groupId>
@@ -95,6 +98,7 @@ For the Exporter component, the following additional dependencies are required.A
 ```
 
 <h3 id="otherusers">Other users</h3>
+
 * Add current PrimeFaces JAR file to your project from this [download section](http://www.primefaces.org/downloads.html).
 * Add the last PrimeFaces Extensions JAR file to your project from the [Maven Central repository](http://search.maven.org/#search|ga|1|primefaces-extensions).
 * Add [Apache Commons Lang3](http://commons.apache.org/lang/) to your project if it's not in classpath.
@@ -103,7 +107,8 @@ For the Exporter component, the following additional dependencies are required.A
 * Add the last JAR file for CodeMirror if you need from the [Maven Central repository](http://search.maven.org/#search|ga|1|primefaces-extensions) (optional).
 * Add Exporter dependencies [Apache POI](http://poi.apache.org/) and [iText](http://itextpdf.com/) if you use the Exporter component.
 
-New snapshots and releases are uploaded to the [public Sonatype's repository](https://oss.sonatype.org/content/groups/public/org/primefaces/extensions/) so that everybody can download them from there. Maven users should configure this repository in a project's ```pom.xml``` to be able to use SNAPSHOTs.
+New snapshots and releases are uploaded to the [public Sonatype's repository](https://oss.sonatype.org/content/groups/public/org/primefaces/extensions/) so that everybody can download them from there. Maven users should configure this repository in a project's `pom.xml` to be able to use SNAPSHOTs.
+
 ```xml
 <repositories>
   <repository>
@@ -119,11 +124,14 @@ New snapshots and releases are uploaded to the [public Sonatype's repository](ht
 <h2 id="buildsource">Build from source</h2>
 
 <h3 id="prerequisites">Prerequisites</h3>
+
 * Install Git as described in the [Pro Git book](http://git-scm.com/book/en/Getting-Started-Installing-Git).
 * Install [Maven 2 or 3](http://maven.apache.org/) if you don't have it as this project is a Maven based project.
 
 <h3 id="cloneandrun">Clone and run it</h3>
+
 All available repositories with sub-projects are listed [on the start page](https://github.com/primefaces-extensions). Open your console / terminal window and clone one or many repositories you need with
+
 ```xml
 git clone git://github.com/primefaces-extensions/master-pom.git
 git clone git://github.com/primefaces-extensions/core.git
@@ -131,29 +139,43 @@ git clone git://github.com/primefaces-extensions/resources-ckeditor.git
 git clone git://github.com/primefaces-extensions/resources-codemirror.git
 git clone git://github.com/primefaces-extensions/showcase.git
 ```
+
 The master-pom (in the `master-pom` folder) should be built at first because it contains required dependencies across all sub-projects. After that every sub-project can be compiled and installed into local repository. Open your console / terminal window, go to the root folder of a project you need and type the following command
+
 ```xml
 mvn install
 ```
+
 Showcase is prepared to run with Jetty server. To run it with JSF Mojarra implementation, go to the cloned showcase project (in the `showcase` folder) and type in the console / terminal window
+
 ```xml
 mvn jetty:run
 ```
+
 To run it with JSF MyFaces implementation, type
+
 ```xml
 mvn jetty:run -Pmyfaces
 ```
+
 This starts Jetty server and the showcase is available under the following URL in a web browser:
+
 ```xml
 http://localhost:8080/primeext-showcase/
 ```
+
 Jetty will continue to run until you stop it with a `<Ctrl+C>` in the console / terminal window where it is running.
+
 <h2 id="facelets">Using in facelets</h2>
+
 Add the following namespace to your facelets pages.
+
 ```xml
 xmlns:pe="http://primefaces.org/ui/extensions"
 ```
+
 You are done. You can use PrimeFaces Extensions as follows:
+
 ```xhtml
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
@@ -191,7 +213,9 @@ You are done. You can use PrimeFaces Extensions as follows:
 <h3 id="resource_comp">Compressed vs. uncompressed resources</h3>
 
 <h4>Before 3.2.0 release</h4>
+
 Resources (CSS, JavaScript files) in the delivered JAR files are compressed and uncompressed. PrimeFaces Extensions streams down compressed resources for the JSF ProjectStage "Production" and it streams down uncompressed resources for the ProjectStage "Development". This allows to debug resources and report issues more efficient. JSF ProjectStage can be configured in `web.xml` by context parameter `javax.faces.PROJECT_STAGE`. It's also possible to use compressed resources with the ProjectStage "Development". In this case you need to have a special configuration parameter in `web.xml`.
+
 ```xml
 <context-param>
     <param-name>
@@ -200,7 +224,9 @@ Resources (CSS, JavaScript files) in the delivered JAR files are compressed and 
     <param-value>false</param-value>
 </context-param>
 ```
+
 Default value of the parameter `org.primefaces.extensions.DELIVER_UNCOMPRESSED_RESOURCES` is `true`.
 
 <h4>Release 3.2.0 or higher</h4>
+
 Uncompressed resources are not delivered within the JAR file anymore. We use the source map approach for debug purpose described on <a href="https://github.com/primefaces-extensions/primefaces-extensions.github.com/wiki/Maven-plugin-for-web-resource-optimization">this page</a>.

@@ -124,7 +124,7 @@ New snapshots and releases are uploaded to the [public Sonatype's repository](ht
 
 <h3 id="cloneandrun">Clone and run it</h3>
 All available repositories with sub-projects are listed [on the start page](https://github.com/primefaces-extensions). Open your console / terminal window and clone one or many repositories you need with
-```
+```xml
 git clone git://github.com/primefaces-extensions/master-pom.git
 git clone git://github.com/primefaces-extensions/core.git
 git clone git://github.com/primefaces-extensions/resources-ckeditor.git
@@ -132,25 +132,25 @@ git clone git://github.com/primefaces-extensions/resources-codemirror.git
 git clone git://github.com/primefaces-extensions/showcase.git
 ```
 The master-pom (in the `master-pom` folder) should be built at first because it contains required dependencies across all sub-projects. After that every sub-project can be compiled and installed into local repository. Open your console / terminal window, go to the root folder of a project you need and type the following command
-```
+```xml
 mvn install
 ```
 Showcase is prepared to run with Jetty server. To run it with JSF Mojarra implementation, go to the cloned showcase project (in the `showcase` folder) and type in the console / terminal window
-```
+```xml
 mvn jetty:run
 ```
 To run it with JSF MyFaces implementation, type
-```
+```xml
 mvn jetty:run -Pmyfaces
 ```
 This starts Jetty server and the showcase is available under the following URL in a web browser:
-```
+```xml
 http://localhost:8080/primeext-showcase/
 ```
 Jetty will continue to run until you stop it with a `<Ctrl+C>` in the console / terminal window where it is running.
 <h2 id="facelets">Using in facelets</h2>
 Add the following namespace to your facelets pages.
-```
+```xml
 xmlns:pe="http://primefaces.org/ui/extensions"
 ```
 You are done. You can use PrimeFaces Extensions as follows:

@@ -1,4 +1,5 @@
 <img src="http://fractalsoft.de/common/images/speed.png" align="right"/>
+
  * [Quick introduction](#quick-introduction)
   * [Goal of this plugin](#goal-of-this-plugin)
   * [Source Maps](#source-maps)
@@ -658,6 +659,7 @@ The `sourceMap` tag consists of 5 possible sub tags which are listed below. The 
 Configuration examples demonstrate several common use cases.
 
 <h3 id="cfgjar">Configuration for JAR projects</h3>
+
 If you provide web resources in a JAR file as e.g. JSF component libraries typically do, you can configure this plugin as shown below.
 ```xml
 <configuration>

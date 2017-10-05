@@ -1043,6 +1043,7 @@ To preserve comments in JavaScript file, simply add an `@license` or `@preserve`
  */
 ```
 <h3 id="copyright">How to add a copyright or license comment to an combined file?</h3>
+
 If you use an aggregation tag, you can prepend any other file containing some comments to the output file with the tag `prependedFile`. By means of this tag you are able to insert any comments at the beginning of the combined output file.
 ```xml
 <resourcesSet>

@@ -20,7 +20,9 @@
   * [Are there cases where the optimization fails or produces a wrong result?](#are-there-cases-where-the-optimization-fails-or-produces-a-wrong-result)
 
 <h2 id="intro">Quick introduction</h2>
+
 <h3 id="goal">Goal of this plugin</h3>
+
 The Maven plugin takes advantage of [Google Closure Compiler](https://github.com/google/closure-compiler) and [YUI Compressor](http://developer.yahoo.com/yui/compressor/). Google Closure Compiler produces better compression results for JavaScript files than YUI Compressor. But it can not compress CSS files, so that YUI Compressor is used for that. This plugin can help you to speed up web applications by compressing and combining JavaScript and CSS resources. It's simple configurable and powerful at the same time. The plugin was tested for a lot of web applications and has produced very good results. Each single JavaScript file was better compressed with Google Closure Compiler than with any other tool, even in simple mode (see compilation level below). There are many similar tests in the Internet. In advanced mode the difference was dramatic. But be careful by using of advanced mode by reason of [some restrictions](https://developers.google.com/closure/compiler/docs/limitations) like dead code removal. Follow recommendations for Closure Compiler please to avoid unwanted surprises.
 
 The plugin shows statistic in the output console, e.g.
@@ -34,9 +36,11 @@ The plugin shows statistic in the output console, e.g.
 Another goal and feature of this Maven plugin is creation of Source Maps and handling of Data URIs.
 
 <h3 id="sourcemaps">Source Maps</h3>
+
 If you're doing front end web development, your web resources such as JavaScript and CSS files might be minificated, transpiled or compiled from a completely different language. If you now want to debug the generated code in the browser, you can not do that because the output code is obfuscated from the code you wrote. The solution is to use source maps. A good introduction to the source map can be found in the articles [Introduction to JavaScript Source Maps](http://www.html5rocks.com/en/tutorials/developertools/sourcemaps/) and [Enhance Your JavaScript Debugging with Cross-Browser Source Maps](http://www.sitepoint.com/enhance-your-javascript-debugging-with-cross-browser-source-maps). Currently, the plugin only supports the creation of source maps for JavaScript files. If your generated code is JavaScript, one way to let the development tools know where to look is to add a comment to the end of the generated code which defines the sourceMappingURL - the location of the source map. For example: `//# sourceMappingURL=mylib.js.map` or `//# sourceMappingURL=/mypath/mylib.js.map` or `//# sourceMappingURL=http://sourcemaps/mylib.js.map` If you now open a development tool and the source map support is enabled, the browser will stream down the source map which points to the original file and show the original file instead of generated one (minificated, compiled, transpiled, etc.). Now, you can set a breakpoint in the original file and debug it as it would be delivered with you web application. Such debugging is possible due to the fact that a source map provides a way of mapping code within a generated file back to it's original position in a source file.
 
 <h3 id="datauri">Data URIs</h3>
+
 Data URIs are an interesting concept on the Web. Read ["Data URIs explained"](http://www.nczonline.net/blog/2009/10/27/data-uris-explained/) please if you don't know what it does mean. Data URIs allow any file to be embedded inline within CSS. This technique allows separate elements such as images to be fetched in a single HTTP request rather than multiple HTTP requests, what can be more efficient. Decreasing the number of requests results in better page performance. "Minimize HTTP requests" is actually the first rule of the ["Yahoo! Exceptional Performance Best Practices"](http://developer.yahoo.com/performance/rules.html), and it specifically mentions data URIs. The plugin allows to embed data URIs for referenced images in style sheets. Data URIs are supported for all modern browsers: Gecko-based (Firefox, SeaMonkey, Camino, etc.), WebKit-based (Safari, Google Chrome), Opera, Konqueror, Internet Explorer 8 and higher. For Internet Explorer 8 data URIs must be smaller than 32 KB. Internet Explorer 9 and higher don't have this 32 KB limitation. How does the conversion to data URIs work?
 Plugin reads the content of CSS files. A special `java.io.Reader` implementation looks for tokens `#{resource[...]}` in CSS files. This is a syntax for image references in JSF 2. Token should start with `#{resource[` and ends with `]}`. The content inside contains image path in JSF syntax. Examples:
 ```css
@@ -60,7 +64,9 @@ If the image is not found in the specified directories, then it doesn't get tran
 }
 ```
 Supported mime-types are: `image/gif`, `image/jpeg` and `image/png`, so that GIF, JPEG, JPG and PNG images can be converted to data URIs.
+
 <h3 id="setup">Plugin setup and simple configuration</h3>
+
 Maven plugin for resource optimization is available in the Maven Central repository. You can use it by adding the following dependency to your pom.xml:
 ```xml
 <build>
@@ -192,6 +198,7 @@ If the browser development tools has identified that the source map is available
 <h2 id="cfgdetails">Dive into configuration details</h2>
 
 <h3 id="cfgtag">Configuration tag</h3>
+
 The plugin is highly configurable. The following table gives an overview about all configuration details inside of `configuration` tag. It doesn't cover the configuration of `resourcesSet`.
 
 <table>
@@ -360,6 +367,7 @@ The plugin is highly configurable. The following table gives an overview about a
 </table>
 
 <h3 id="ressettag">ResourcesSet tag</h3>
+
 The next table gives an overview about all configuration details inside of `resourcesSet` tag. `resourcesSet` contains of couple of the identical configuration parameters as in `configuration` tag. Consider the following rules please.
 
 1. If the same parameter was configured in `configuration` directly, the value of this parameter in `resourcesSet` takes precedence (overwrites the corresponding value in `configuration`).
@@ -471,6 +479,7 @@ The next table gives an overview about all configuration details inside of `reso
 </table>
 
 <h3 id="aggrtag">Aggregation tag</h3>
+
 The next table gives an overview about all configuration details inside of `aggregation` tag. The rules for duplicated / missing configuration parameters are: 
 
 1. If a parameter is missing in `aggregation`, the value of the corresponding parameter in `resourcesSet` will be taken into account.
@@ -559,6 +568,7 @@ The next table gives an overview about all configuration details inside of `aggr
 `subDirMode` is probably one of the most benefits of this plugin for modular software. Resources of each module can be optimized separately in an easy way. It makes sense e.g. for component / widget development. Developers can write their scripts / cascading style sheets well-arranged and as much as they want (for better maintenance) - all files will be combined during project build. Web pages should reference combined files from the start of course.
 
 <h3 id="smaptag">SourceMap tag</h3>
+
 The `sourceMap` tag consists of 5 possible sub tags which are listed below. The rules for duplicated / missing configuration parameters are the same as described above: 
 
 1. If a parameter is missing in `sourceMap` configured for `resourcesSet`, the value of the corresponding parameter in `configuration` will be taken into account.
@@ -644,6 +654,7 @@ The `sourceMap` tag consists of 5 possible sub tags which are listed below. The 
 </table>
 
 <h2 id="cfgex">Configuration examples</h2>
+
 Configuration examples demonstrate several common use cases.
 
 <h3 id="cfgjar">Configuration for JAR projects</h3>
@@ -786,6 +797,7 @@ The next example demonstrates how the configuration for [PrimeFaces Extensions](
 </properties>
 ```
 <h3 id="cfgwar">Configuration for WAR projects</h3>
+
 We prepared three sample configurations. Standard WAR packaging does not expose web resources under `src/main/webapp` for use in other plugins and runs as a single execution. Fortunately, we can use _maven-resources-plugin_ to copy these resources earlier in the build lifecycle, so that they can be used by the _resources-optimizer-maven-plugin_. The standard package usage will use then copied (modified) web resources when creating the WAR artifact. Run _maven-resources-plugin_ with phase `generate-resources` before _resources-optimizer-maven-plugin_ (phase `prepare-package`). A typically configuration for web projects with generated WAR files can be done with the following steps.
 ```xml
 <build>
@@ -1009,10 +1021,15 @@ The third example only shows a configuration part for advanced techniques. You s
 </configuration>        
 ```
 <h2 id="faq">Frequently Asked Questions</h2>
+
 <h3 id="linebreaks">Why I see line breaks in compressed files?</h3>
+
 Firewalls and proxies sometimes corrupt or ignore large CSS and JavaScript files with very long lines. This Maven plugin adds line breaks every 500 characters in order to prevent this problem. The impact on code size is small. The code size penalty is even smaller when files are gzipped.
+
 <h3 id="comments">How to preserve comments in compressed files?</h3>
+
 All comments are removed from the files by default but often it's necessary to preserve copyright and license terms of use etc. There is a simple solution to retain comments in files. To preserve comments in CSS file, simply add an `!` sign after the opening `\*` and the comment block will remain in the compressed output.
+
 ```javascript
 /*! some copyright information here */
 ```
@@ -1036,8 +1053,11 @@ If you use an aggregation tag, you can prepend any other file containing some co
 </resourcesSet>
 ```
 <h3 id="advopti">Why does my JavaScript code stop working when I use ADVANCED_OPTIMIZATIONS?</h3>
+
 Using Advanced mode usually requires some preparation and code changes. [Advanced Compilation and Externs](https://developers.google.com/closure/compiler/docs/api-tutorial3) explains how to make sure your code works with `ADVANCED_OPTIMIZATIONS`. You will probably see warnings or errors as well if you use warning levels like `DEFAULT` or `VERBOSE`. The Google Closure Compiler validates JavaScript code. E.g. if you declare a global variable without the keyword `var`, you will see a warning `JSC_UNDEFINED_VARIABLE`. Warning level can be set in the plugin configuration by the tag `warningLevel`.
+
 <h3 id="wrongresult">Are there cases where the optimization fails or produces a wrong result?</h3>
+
 There are some rare cases causing problems. Google Closure Compiler has a well-known issue with `eval()` method. `eval()` is EVIL :-), we know, but many "old" scripts still uses this construct. This code e.g.
 ```javascript
 var node = getNode();

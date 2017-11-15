@@ -3,6 +3,7 @@
 * [Timeline component](#timeline-component)
 
 <h2 id="general">General concept and using</h2>
+
 Components like TimePicker and Timeline use a shared I18N text to display localized labels. PrimeFaces Extensions only provides English translations. Pack desired locales with corresponding text into a JavaScript file and add it to your application to support more locales for components that can be localized. Example for file content with German and Russian text:
 ```javascript
 PrimeFacesExt.locales.TimePicker['de'] = {
@@ -26,7 +27,9 @@ PrimeFacesExt.locales.TimePicker['de_DE'] = PrimeFacesExt.locales.TimePicker['de
 PrimeFacesExt.locales.TimePicker['de_CH'] = PrimeFacesExt.locales.TimePicker['de'];
 ```
 Following locales with corresponding text are defined currently. Please create an issue ticket and provide localized text if you want to share more locales with community. Thanks!
+
 <h2 id="timepicker">TimePicker component</h2>
+
 * English
 ```javascript
 PrimeFacesExt.locales.TimePicker['en'] = {
@@ -171,6 +174,7 @@ PrimeFacesExt.locales.TimePicker['pt_PT'] = {
 };
 ```
 <h2 id="timeline">Timeline component</h2>
+
 * English
 ```javascript
 PrimeFacesExt.locales.Timeline['en'] = {

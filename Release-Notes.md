@@ -1,6 +1,6 @@
 * **07.10.2017 Release 2.3.0, Resources Optimizer Maven plugin.**
- * Fixed bugs in CSS Compressor
- * Latest Google Closure compiler
+    * Fixed bugs in CSS Compressor
+    * Latest Google Closure compiler
 * **09.06.2017 Release 6.1.1, PrimeFaces Extensions.**
  * Bugfix release, built on top of PrimeFaces 6.1
  * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A6.2.0+is%3Aclosed).

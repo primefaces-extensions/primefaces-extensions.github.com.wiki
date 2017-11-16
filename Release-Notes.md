@@ -6,6 +6,10 @@
     * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A6.2.0+is%3Aclosed).
 * **19.04.2017 Release 6.1.0, PrimeFaces Extensions.**
     * Main release, built on top of PrimeFaces 6.1
+    * New component Calculator
+    * New component Clipboard
+    * New component GitHub
+    * New component Slideout
     * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A6.1.0+is%3Aclosed).
 * **13.10.2016 Release 2.2.0, Resources Optimizer Maven plugin.**
 * **28.08.2016 Release 2.1.0, Resources Optimizer Maven plugin.**

@@ -47,7 +47,7 @@ To see current project's dependency tree, execute this Maven command in the proj
 ```
 mvn dependency:tree
 ```
-If you plan to use CKEditor or CodeMirror components, add necessary dependencies to CKEditor's or CodeMirror's resources please.
+If you plan to use CKEditor component, add necessary dependencies to CKEditor's resources please.
 ```xml
 <dependency>
     <groupId>org.primefaces.extensions</groupId>

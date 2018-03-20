@@ -4,6 +4,8 @@
 * **02.28.2018 Release 6.2, PrimeFaces Extensions.**
     * Main release, built on top of PrimeFaces 6.2
     * New component Sheet
+    * New component Social
+    * New component SpeedTest
     * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A6.2.0+is%3Aclosed).
 * **07.10.2017 Release 2.3.0, Resources Optimizer Maven plugin.**
     * Fixed bugs in CSS Compressor

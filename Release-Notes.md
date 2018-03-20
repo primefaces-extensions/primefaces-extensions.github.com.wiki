@@ -1,5 +1,8 @@
-* **02.28.2018 Release 6.2, PrimeFaces Extensions.**
+* **03.20.2018 Release 6.2.1, PrimeFaces Extensions.**
     * Bugfix release, built on top of PrimeFaces 6.2
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A6.2.1+is%3Aclosed).
+* **02.28.2018 Release 6.2, PrimeFaces Extensions.**
+    * Major release, built on top of PrimeFaces 6.2
     * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A6.2.0+is%3Aclosed).
 * **07.10.2017 Release 2.3.0, Resources Optimizer Maven plugin.**
     * Fixed bugs in CSS Compressor

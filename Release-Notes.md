@@ -1,3 +1,6 @@
+* **03.27.2018 Release 6.2.3, PrimeFaces Extensions.**
+    * Bugfix release, built on top of PrimeFaces 6.2
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A6.2.3+is%3Aclosed).
 * **03.20.2018 Release 6.2.1, PrimeFaces Extensions.**
     * Bugfix release, built on top of PrimeFaces 6.2
     * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A6.2.1+is%3Aclosed).

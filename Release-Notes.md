@@ -1,3 +1,7 @@
+* **04.10.2018 Release 6.2.4, PrimeFaces Extensions.**
+    * Bugfix release, built on top of PrimeFaces 6.2
+    * CKEDITOR upgrade to 4.9.1
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A6.2.4+is%3Aclosed).
 * **03.27.2018 Release 6.2.3, PrimeFaces Extensions.**
     * Bugfix release, built on top of PrimeFaces 6.2
     * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A6.2.3+is%3Aclosed).

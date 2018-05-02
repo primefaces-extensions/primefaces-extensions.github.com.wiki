@@ -76,7 +76,7 @@ Maven plugin for resource optimization is available in the Maven Central reposit
     <plugin>
       <groupId>org.primefaces.extensions</groupId>
       <artifactId>resources-optimizer-maven-plugin</artifactId>
-      <version>2.3.0</version>
+      <version>2.3.2</version>
       <executions>
         <execution>
           <id>optimize</id>
@@ -95,7 +95,7 @@ The last released version can be determined by [searching in the Maven Central r
 <plugin>
   <groupId>org.primefaces.extensions</groupId>
   <artifactId>resources-optimizer-maven-plugin</artifactId>
-  <version>2.3.0</version>
+  <version>2.3.2</version>
   <executions>
     <execution>
       <id>optimize</id>
@@ -116,7 +116,7 @@ The more complex use case is shown below.
 <plugin>
   <groupId>org.primefaces.extensions</groupId>
   <artifactId>resources-optimizer-maven-plugin</artifactId>
-  <version>2.3.0</version>
+  <version>2.3.2</version>
   <executions>
     <execution>
       <id>optimize</id>
@@ -131,7 +131,7 @@ The more complex use case is shown below.
     <failOnWarning>true</failOnWarning>
     <suffix>-min</suffix>
     <useDataUri>true</useDataUri>
-    <languageIn>ECMASCRIPT6</languageIn>
+    <languageIn>ECMASCRIPT_2015</languageIn>
     <languageOut>ECMASCRIPT3</languageOut>
     <resourcesSets>
       <resourcesSet>
@@ -166,7 +166,7 @@ The next example demonstrates simple settings for source map configuration.
 <plugin>
     <groupId>org.primefaces.extensions</groupId>
     <artifactId>resources-optimizer-maven-plugin</artifactId>
-    <version>2.3.0</version>
+    <version>2.3.2</version>
     <configuration>
         <sourceMap>
             <create>true</create>
@@ -202,7 +202,7 @@ If the browser development tools has identified that the source map is available
 
 The plugin is highly configurable. The following table gives an overview about all configuration details inside of `configuration` tag. It doesn't cover the configuration of `resourcesSet`.
 
-<table>
+<table style="width: 100%">
     <tbody>
         <tr>
             <td>
@@ -352,7 +352,7 @@ The plugin is highly configurable. The following table gives an overview about a
            <td>
                <tt>ECMASCRIPT3</tt>
            </td>
-           <td>Sets what language spec that input javascript sources conform. Options: ECMASCRIPT3, ECMASCRIPT5, ECMASCRIPT5_STRICT, ECMASCRIPT6, ECMASCRIPT6_STRICT, ECMASCRIPT6_TYPED</td>
+           <td>Sets what language spec that input javascript sources conform. Options: ECMASCRIPT3, ECMASCRIPT5,ECMASCRIPT5_STRICT,ECMASCRIPT_2015,ECMASCRIPT_2016,ECMASCRIPT_2017,ECMASCRIPT_2018,ECMASCRIPT_NEXT,ECMASCRIPT6_TYPED</td>
        </tr>
        <tr>
           <td>languageOut</td>
@@ -362,7 +362,7 @@ The plugin is highly configurable. The following table gives an overview about a
           <td>
               <tt>NO_TRANSPILE</tt>
           </td>
-          <td>Sets what language spec the output javascript should conform to. Options: ECMASCRIPT3, ECMASCRIPT5, ECMASCRIPT5_STRICT, ECMASCRIPT6_TYPED</td>
+          <td>Sets what language spec the output javascript should conform to. Options: ECMASCRIPT3, ECMASCRIPT5,ECMASCRIPT5_STRICT,ECMASCRIPT_2015,ECMASCRIPT_2016,ECMASCRIPT_2017,ECMASCRIPT_2018,ECMASCRIPT_NEXT,ECMASCRIPT6_TYPED</td>
       </tr>
     </tbody>
 </table>

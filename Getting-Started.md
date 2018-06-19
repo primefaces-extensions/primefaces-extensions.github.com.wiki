@@ -19,7 +19,7 @@ No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Exten
     <dependency>
         <groupId>org.primefaces.extensions</groupId>
         <artifactId>primefaces-extensions</artifactId>
-        <version>6.2.4</version>
+        <version>6.2.5</version>
     </dependency>
     ...
 </dependencies>
@@ -33,7 +33,7 @@ It is also possible to exclude the transitive dependency to the PrimeFaces core 
     <dependency>
         <groupId>org.primefaces.extensions</groupId>
         <artifactId>primefaces-extensions</artifactId>
-        <version>6.2.4</version>
+        <version>6.2.5</version>
     </dependency>
     <dependency>
         <groupId>org.primefaces</groupId>
@@ -52,7 +52,7 @@ If you plan to use CKEditor component, add necessary dependencies to CKEditor's 
 <dependency>
     <groupId>org.primefaces.extensions</groupId>
     <artifactId>resources-ckeditor</artifactId>
-    <version>6.2.4</version>
+    <version>6.2.5</version>
 </dependency>
 ```
 

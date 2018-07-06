@@ -1,3 +1,6 @@
+* **07.06.2018 Release 6.2.7, PrimeFaces Extensions.**
+    * Bugfix release, built on top of PrimeFaces 6.2
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A6.2.7+is%3Aclosed).
 * **06.19.2018 Release 6.2.5, PrimeFaces Extensions.**
     * Bugfix release, built on top of PrimeFaces 6.2
     * Sheet update to Handsontable 4.0.0

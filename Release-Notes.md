@@ -1,3 +1,6 @@
+* **11.18.2018 Release 6.2.10, PrimeFaces Extensions.**
+    * Bugfix release, built on top of PrimeFaces 6.2
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A6.2.10+is%3Aclosed).
 * **09.19.2018 Release 6.2.9, PrimeFaces Extensions.**
     * New Component: OrgChart
     * Bugfix release, built on top of PrimeFaces 6.2

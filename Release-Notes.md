@@ -1,3 +1,8 @@
+* **03.19.2019 Release 7.0, PrimeFaces Extensions.**
+    * Major release, built on top of PrimeFaces 7.0
+    * New Component: LetterAvatar
+    * New Component: InputPhone
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A7.0.0+is%3Aclosed).
 * **11.18.2018 Release 6.2.10, PrimeFaces Extensions.**
     * Bugfix release, built on top of PrimeFaces 6.2
     * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A6.2.10+is%3Aclosed).

@@ -1,3 +1,6 @@
+* **08.27.2019 Release 7.0.2, PrimeFaces Extensions.**
+    * Minor release, built on top of PrimeFaces 7.0
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A7.0.2+is%3Aclosed).
 * **05.21.2019 Release 7.0.1, PrimeFaces Extensions.**
     * Minor release, built on top of PrimeFaces 7.0
     * New Component: Floating Action Button

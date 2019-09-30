@@ -1,3 +1,6 @@
+* **09.30.2019 Release 6.2.11, PrimeFaces Extensions.**
+    * Minor release, built on top of PrimeFaces 6.2
+    * Contains roll-up of all Sheet fixes back ported from 7.0.2
 * **08.27.2019 Release 7.0.2, PrimeFaces Extensions.**
     * Minor release, built on top of PrimeFaces 7.0
     * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A7.0.2+is%3Aclosed).

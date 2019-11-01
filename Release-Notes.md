@@ -1,3 +1,8 @@
+* **11.01.2019 Release 7.0.3, PrimeFaces Extensions.**
+    * Minor release, built on top of PrimeFaces 7.0
+    * New Component: Legend
+    * New Component: Badge
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A7.0.3+is%3Aclosed).
 * **09.30.2019 Release 6.2.11, PrimeFaces Extensions.**
     * Minor release, built on top of PrimeFaces 6.2
     * Contains roll-up of all Sheet fixes back ported from 7.0.2

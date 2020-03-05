@@ -1,3 +1,8 @@
+* **03.05.2020 Release 8.0, PrimeFaces Extensions.**
+    * Major release, built on top of PrimeFaces 8.0
+    * Java 8 required
+    * New Component: CommandButtonSingleClickRender
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A8.0+is%3Aclosed).
 * **11.01.2019 Release 7.0.3, PrimeFaces Extensions.**
     * Minor release, built on top of PrimeFaces 7.0
     * New Component: Legend

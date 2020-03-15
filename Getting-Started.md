@@ -57,6 +57,7 @@ If you plan to use CKEditor component, add necessary dependencies to CKEditor's 
 ```
 
 Such resources are placed in separate JAR files because they are really big and optional. We have decided to keep the core JAR file for PrimeFaces Extensions lightweight.
+
 For the Exporter component, the following additional dependencies are required.Also we need to add few exclusions which are not required for PDF Exporter.  
 
 ```xml
@@ -88,6 +89,15 @@ For the Exporter component, the following additional dependencies are required.A
     <groupId>org.apache.poi</groupId>
     <artifactId>poi-ooxml</artifactId>
     <version>4.1.1</version>
+</dependency>
+```
+For the InputPhone component, the following additional dependencies are required. 
+
+```xml
+<dependency>
+    <groupId>com.googlecode.libphonenumber</groupId>
+    <artifactId>libphonenumber</artifactId>
+    <version>8.10.17</version>
 </dependency>
 ```
 

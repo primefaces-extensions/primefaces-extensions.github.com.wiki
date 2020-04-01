@@ -62,33 +62,19 @@ For the Exporter component, the following additional dependencies are required.A
 
 ```xml
 <dependency>
-    <groupId>com.lowagie</groupId>
-    <artifactId>itext</artifactId>
-    <version>2.1.7</version>
-    <exclusions>
-        <exclusion>
-            <groupId>bouncycastle</groupId>
-            <artifactId>bcprov-jdk14</artifactId>
-        </exclusion>
-        <exclusion>
-            <groupId>bouncycastle</groupId>
-            <artifactId>bcmail-jdk14</artifactId>
-        </exclusion>
-        <exclusion>
-            <groupId>org.bouncycastle</groupId>
-            <artifactId>bctsp-jdk14</artifactId>
-        </exclusion>
-    </exclusions>
+    <groupId>com.github.librepdf</groupId>
+    <artifactId>openpdf</artifactId>
+    <version>1.3.14</version>
 </dependency>
 <dependency>
     <groupId>org.apache.poi</groupId>
     <artifactId>poi</artifactId>
-    <version>4.1.1</version>
+    <version>4.1.2</version>
 </dependency>
 <dependency>
     <groupId>org.apache.poi</groupId>
     <artifactId>poi-ooxml</artifactId>
-    <version>4.1.1</version>
+    <version>4.1.2</version>
 </dependency>
 ```
 For the InputPhone component, the following additional dependencies are required. 
@@ -97,7 +83,7 @@ For the InputPhone component, the following additional dependencies are required
 <dependency>
     <groupId>com.googlecode.libphonenumber</groupId>
     <artifactId>libphonenumber</artifactId>
-    <version>8.10.17</version>
+    <version>8.12.1</version>
 </dependency>
 ```
 

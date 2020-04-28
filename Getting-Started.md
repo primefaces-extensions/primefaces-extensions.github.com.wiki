@@ -38,7 +38,7 @@ It is also possible to exclude the transitive dependency to the PrimeFaces core 
     <dependency>
         <groupId>org.primefaces</groupId>
         <artifactId>primefaces</artifactId>
-        <version>8.0.2</version>
+        <version>8.0</version>
     </dependency>
     ...
 </dependencyManagement>
@@ -52,7 +52,7 @@ If you plan to use CKEditor component, add necessary dependencies to CKEditor's 
 <dependency>
     <groupId>org.primefaces.extensions</groupId>
     <artifactId>resources-ckeditor</artifactId>
-    <version>8.0</version>
+    <version>8.0.2</version>
 </dependency>
 ```
 

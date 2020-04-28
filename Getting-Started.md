@@ -19,7 +19,7 @@ No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Exten
     <dependency>
         <groupId>org.primefaces.extensions</groupId>
         <artifactId>primefaces-extensions</artifactId>
-        <version>8.0</version>
+        <version>8.0.1</version>
     </dependency>
     ...
 </dependencies>
@@ -33,12 +33,12 @@ It is also possible to exclude the transitive dependency to the PrimeFaces core 
     <dependency>
         <groupId>org.primefaces.extensions</groupId>
         <artifactId>primefaces-extensions</artifactId>
-        <version>8.0</version>
+        <version>8.0.1</version>
     </dependency>
     <dependency>
         <groupId>org.primefaces</groupId>
         <artifactId>primefaces</artifactId>
-        <version>8.0</version>
+        <version>8.0.1</version>
     </dependency>
     ...
 </dependencyManagement>

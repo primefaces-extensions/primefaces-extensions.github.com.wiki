@@ -1,3 +1,9 @@
+* **04.28.2020 Release 8.0.1, PrimeFaces Extensions.**
+    * Minor release, built on top of PrimeFaces 8.0
+    * New Component: Counter
+    * New Component: FuzzySearch
+    * New Component: CreditCard
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A8.0.1+is%3Aclosed).
 * **03.05.2020 Release 8.0, PrimeFaces Extensions.**
     * Major release, built on top of PrimeFaces 8.0
     * Java 8 required

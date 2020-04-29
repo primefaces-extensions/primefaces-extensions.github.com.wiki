@@ -1,4 +1,4 @@
-* **04.28.2020 Release 8.0.1, PrimeFaces Extensions.**
+* **04.28.2020 Release 8.0.2, PrimeFaces Extensions.**
     * Minor release, built on top of PrimeFaces 8.0
     * New Component: Counter
     * New Component: FuzzySearch

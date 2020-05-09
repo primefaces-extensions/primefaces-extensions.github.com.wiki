@@ -172,7 +172,7 @@ The next example demonstrates simple settings for source map configuration.
             <create>true</create>
             <outputDir>${project.basedir}/src/sourcemap/${project.version}</outputDir>
             <sourceMapRoot>
-				https://raw.githubusercontent.com/someproject/master/src/sourcemap/${project.version}/
+		https://raw.githubusercontent.com/someproject/master/src/sourcemap/${project.version}/
             </sourceMapRoot>
         </sourceMap>
     </configuration>
@@ -352,7 +352,11 @@ The plugin is highly configurable. The following table gives an overview about a
            <td>
                <tt>ECMASCRIPT3</tt>
            </td>
-           <td>Sets what language spec that input javascript sources conform. Options: ECMASCRIPT3, ECMASCRIPT5,ECMASCRIPT5_STRICT,ECMASCRIPT_2015,ECMASCRIPT_2016,ECMASCRIPT_2017,ECMASCRIPT_2018,ECMASCRIPT_NEXT,ECMASCRIPT6_TYPED</td>
+           <td>Sets what language spec that input javascript sources conform. Options: ECMASCRIPT3,
+        ECMASCRIPT5, ECMASCRIPT5_STRICT, ECMASCRIPT_2015, ECMASCRIPT6_TYPED, ECMASCRIPT_2016,
+        ECMASCRIPT_2017, ECMASCRIPT_2018, ECMASCRIPT_2019, ECMASCRIPT_2020, ECMASCRIPT_NEXT,
+        ECMASCRIPT_NEXT_IN, STABLE, NO_TRANSPILE
+           </td>
        </tr>
        <tr>
           <td>languageOut</td>
@@ -362,7 +366,11 @@ The plugin is highly configurable. The following table gives an overview about a
           <td>
               <tt>NO_TRANSPILE</tt>
           </td>
-          <td>Sets what language spec the output javascript should conform to. Options: ECMASCRIPT3, ECMASCRIPT5,ECMASCRIPT5_STRICT,ECMASCRIPT_2015,ECMASCRIPT_2016,ECMASCRIPT_2017,ECMASCRIPT_2018,ECMASCRIPT_NEXT,ECMASCRIPT6_TYPED</td>
+          <td>Sets what language spec the output javascript should conform to. Options: ECMASCRIPT3,
+        ECMASCRIPT5, ECMASCRIPT5_STRICT, ECMASCRIPT_2015, ECMASCRIPT6_TYPED, ECMASCRIPT_2016,
+        ECMASCRIPT_2017, ECMASCRIPT_2018, ECMASCRIPT_2019, ECMASCRIPT_2020, ECMASCRIPT_NEXT,
+        ECMASCRIPT_NEXT_IN, STABLE, NO_TRANSPILE
+           </td>
       </tr>
     </tbody>
 </table>

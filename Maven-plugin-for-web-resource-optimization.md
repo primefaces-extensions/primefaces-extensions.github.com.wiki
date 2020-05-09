@@ -202,178 +202,23 @@ If the browser development tools has identified that the source map is available
 
 The plugin is highly configurable. The following table gives an overview about all configuration details inside of `configuration` tag. It doesn't cover the configuration of `resourcesSet`.
 
-<table style="width: 100%">
-    <tbody>
-        <tr>
-            <td>
-                <strong>Tag</strong>
-            </td>
-            <td>
-                <strong>Type</strong>
-            </td>
-            <td>
-                <strong>Default value</strong>
-            </td>
-            <td>
-                <strong>Description</strong>
-            </td>
-        </tr>
-        <tr>
-            <td>inputDir</td>
-            <td>
-                <tt>File</tt>
-            </td>
-            <td>
-                <tt>${project.build.directory}/webapp</tt>
-            </td>
-            <td>Input directory. Command-line parameter is "inputDir".</td>
-        </tr>
-        <tr>
-            <td>compilationLevel</td>
-            <td>
-                <tt>String</tt>
-            </td>
-            <td>
-                <tt>SIMPLE_OPTIMIZATIONS</tt>
-            </td>
-            <td>Compilation level. Possible values are: WHITESPACE_ONLY, SIMPLE_OPTIMIZATIONS, ADVANCED_OPTIMIZATIONS. Command-line parameter is "compilationLevel".</td>
-        </tr>
-        <tr>
-            <td>warningLevel</td>
-            <td>
-                <tt>String</tt>
-            </td>
-            <td>
-                <tt>QUIET</tt>
-            </td>
-            <td>Warning level. Possible values are: QUIET, DEFAULT, VERBOSE. To understand errors und warnings see
-                <a href="https://developers.google.com/closure/compiler/docs/api-ref" rel="nofollow">this reference</a>. Command-line parameter is "warningLevel".
-            </td>
-        </tr>
-        <tr>
-            <td>encoding</td>
-            <td>
-                <tt>String</tt>
-            </td>
-            <td>
-                <tt>UTF-8</tt>
-            </td>
-            <td>Encoding to read files. Note: output files are ASCII encoded to avoid issues with proxy-servers. Command-line parameter is "encoding".</td>
-        </tr>
-        <tr>
-            <td>failOnWarning</td>
-            <td>
-                <tt>boolean</tt>
-            </td>
-            <td>
-                <tt>false</tt>
-            </td>
-            <td>Flag whether this plugin must stop/fail on warnings.</td>
-        </tr>
-        <tr>
-            <td>suffix</td>
-            <td>
-                <tt>String</tt>
-            </td>
-            <td>
-                <tt>null</tt>
-            </td>
-            <td>Suffix for compressed / aggregated files.</td>
-        </tr>
-        <tr>
-            <td>useDataUri</td>
-            <td>
-                <tt>boolean</tt>
-            </td>
-            <td>
-                <tt>false</tt>
-            </td>
-            <td>Flag if images referenced in CSS files should be converted to data URIs.</td>
-        </tr>
-        <tr>
-            <td>includes</td>
-            <td>
-                <tt>String[]</tt>
-            </td>
-            <td>
-                <tt>{"**/*.css", "**/*.js"}</tt>
-            </td>
-            <td>Files to be included. Files selectors follow patterns specified in
-                <a href="http://plexus.codehaus.org/plexus-utils/apidocs/org/codehaus/plexus/util/DirectoryScanner.html" rel="nofollow">org.codehaus.plexus.util.DirectoryScanner</a>.
-            </td>
-        </tr>
-        <tr>
-            <td>excludes</td>
-            <td>
-                <tt>String[]</tt>
-            </td>
-            <td>
-                <tt>empty array</tt>
-            </td>
-            <td>Files to be excluded. Files selectors follow patterns specified in
-                <a href="http://plexus.codehaus.org/plexus-utils/apidocs/org/codehaus/plexus/util/DirectoryScanner.html" rel="nofollow">org.codehaus.plexus.util.DirectoryScanner</a>.
-            </td>
-        </tr>
-        <tr>
-            <td>aggregations</td>
-            <td>
-                <tt>Aggregation[]</tt>
-            </td>
-            <td>
-                <tt>null</tt>
-            </td>
-            <td>Aggregations describing configurations how the files have to be aggregated to one big file (outputFile mode, s. below) or less files (subDirMode mode, s. below).</td>
-        </tr>
-        <tr>
-            <td>sourceMap</td>
-            <td>
-                <tt>SourceMap</tt>
-            </td>
-            <td>
-                <tt>null</tt>
-            </td>
-            <td>Configuration of the source map for all resource sets. See more details below.</td>
-        </tr>
-        <tr>
-            <td>resourcesSets</td>
-            <td>
-                <tt>List&lt;ResourcesSet&gt;</tt>
-            </td>
-            <td>
-                <tt>null</tt>
-            </td>
-            <td>List of resource sets describing resources to be processed (s. below)</td>
-        </tr>
-        <tr>
-           <td>languageIn</td>
-           <td>
-               <tt>String</tt>
-           </td>
-           <td>
-               <tt>ECMASCRIPT3</tt>
-           </td>
-           <td>Sets what language spec that input javascript sources conform. Options: ECMASCRIPT3,
-        ECMASCRIPT5, ECMASCRIPT5_STRICT, ECMASCRIPT_2015, ECMASCRIPT6_TYPED, ECMASCRIPT_2016,
-        ECMASCRIPT_2017, ECMASCRIPT_2018, ECMASCRIPT_2019, ECMASCRIPT_2020, ECMASCRIPT_NEXT,
-        ECMASCRIPT_NEXT_IN, STABLE, NO_TRANSPILE
-           </td>
-       </tr>
-       <tr>
-          <td>languageOut</td>
-          <td>
-              <tt>String</tt>
-          </td>
-          <td>
-              <tt>NO_TRANSPILE</tt>
-          </td>
-          <td>Sets what language spec the output javascript should conform to. Options: ECMASCRIPT3,
-        ECMASCRIPT5, ECMASCRIPT5_STRICT, ECMASCRIPT_2015, ECMASCRIPT6_TYPED, ECMASCRIPT_2016,
-        ECMASCRIPT_2017, ECMASCRIPT_2018, ECMASCRIPT_2019, ECMASCRIPT_2020, ECMASCRIPT_NEXT,
-        ECMASCRIPT_NEXT_IN, STABLE, NO_TRANSPILE
-           </td>
-      </tr>
-    </tbody>
-</table>
+|Tag|Type|Default value|Description|
+|-------------|-------------|-------------|-------------|
+
+|inputDir|File|${project.build.directory}/webapp|Input directory. Command-line parameter is "inputDir".|
+|compilationLevel|String|SIMPLE_OPTIMIZATIONS|Compilation level. Possible values are: WHITESPACE_ONLY, SIMPLE_OPTIMIZATIONS, ADVANCED_OPTIMIZATIONS. Command-line parameter is "compilationLevel".|
+|warningLevel|String|QUIET|Warning level. Possible values are: QUIET, DEFAULT, VERBOSE. To understand errors and warnings see <a href="https://developers.google.com/closure/compiler/docs/api-ref" rel="nofollow">this reference</a>. Command-line parameter is "warningLevel".|
+|encoding|String|UTF-8|Encoding to read files. Note: output files are ASCII encoded to avoid issues with proxy-servers. Command-line parameter is "encoding".|
+|failOnWarning|boolean|false|Flag whether this plugin must stop/fail on warnings.|
+|suffix|String|null|Suffix for compressed / aggregated files.|
+|useDataUri|boolean|false|Flag if images referenced in CSS files should be converted to data URIs.|
+|includes|String[]|{"**/*.css", "**/*.js"}|Files to be included. Files selectors follow patterns specified in <a href="http://plexus.codehaus.org/plexus-utils/apidocs/org/codehaus/plexus/util/DirectoryScanner.html" rel="nofollow">org.codehaus.plexus.util.DirectoryScanner</a>.|
+|excludes|String[]|empty array|Files to be excluded. Files selectors follow patterns specified in <a href="http://plexus.codehaus.org/plexus-utils/apidocs/org/codehaus/plexus/util/DirectoryScanner.html" rel="nofollow">org.codehaus.plexus.util.DirectoryScanner</a>.|
+|aggregations|Aggregation[]|null|Aggregations describing configurations how the files have to be aggregated to one big file (outputFile mode, s. below) or less files (subDirMode mode, s. below).|
+|sourceMap|SourceMap|null|Configuration of the source map for all resource sets. See more details below.|
+|resourcesSets|List&lt;ResourcesSet&gt;| null|List of resource sets describing resources to be processed (s. below)|
+|languageIn|String|ECMASCRIPT3|Sets what language spec that input javascript sources conform. Options: ECMASCRIPT3, ECMASCRIPT5,ECMASCRIPT5_STRICT, ECMASCRIPT_2015, ECMASCRIPT6_TYPED, ECMASCRIPT_2016,ECMASCRIPT_2017, ECMASCRIPT_2018, ECMASCRIPT_2019, ECMASCRIPT_2020, ECMASCRIPT_NEXT,ECMASCRIPT_NEXT_IN, STABLE, NO_TRANSPILE|
+|languageOut|String|NO_TRANSPILE|Sets what language spec the output javascript should conform to. Options: ECMASCRIPT3,ECMASCRIPT5, ECMASCRIPT5_STRICT, ECMASCRIPT_2015, ECMASCRIPT6_TYPED, ECMASCRIPT_2016,ECMASCRIPT_2017, ECMASCRIPT_2018, ECMASCRIPT_2019, ECMASCRIPT_2020, ECMASCRIPT_NEXT,ECMASCRIPT_NEXT_IN, STABLE, NO_TRANSPILE|
 
 <h3 id="ressettag">ResourcesSet tag</h3>
 

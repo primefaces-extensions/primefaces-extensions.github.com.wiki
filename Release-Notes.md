@@ -1,7 +1,7 @@
 * **07.09.2020 Release 8.0.3, PrimeFaces Extensions.**
     * Minor release, built on top of PrimeFaces 8.0
     * Removed reliance on Commons Lang3 and GSON now optional dependencies
-    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A8.0.1+is%3Aclosed).
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A8.0.3+is%3Aclosed).
 * **04.28.2020 Release 8.0.2, PrimeFaces Extensions.**
     * Minor release, built on top of PrimeFaces 8.0
     * New Component: Counter

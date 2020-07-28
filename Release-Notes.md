@@ -1,3 +1,7 @@
+* **07.28.2020 Release 8.0.4, PrimeFaces Extensions.**
+    * Minor release, built on top of PrimeFaces 8.0
+    * Fixed XSS issue in CKEditor by upgrading to 4.14.1
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A8.0.4+is%3Aclosed).
 * **07.09.2020 Release 8.0.3, PrimeFaces Extensions.**
     * Minor release, built on top of PrimeFaces 8.0
     * Removed reliance on Commons Lang3 and GSON now optional dependencies

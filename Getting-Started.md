@@ -123,19 +123,16 @@ New snapshots and releases are uploaded to the [public Sonatype's repository](ht
 All available repositories with sub-projects are listed [on the start page](https://github.com/primefaces-extensions). Open your console / terminal window and clone one or many repositories you need with
 
 ```xml
-git clone git://github.com/primefaces-extensions/master-pom.git
-git clone git://github.com/primefaces-extensions/core.git
-git clone git://github.com/primefaces-extensions/resources-ckeditor.git
-git clone git://github.com/primefaces-extensions/showcase.git
+git clone git://github.com/primefaces-extensions/primefaces-extensions.git
 ```
 
-The master-pom (in the `master-pom` folder) should be built at first because it contains required dependencies across all sub-projects. After that every sub-project can be compiled and installed into local repository. Open your console / terminal window, go to the root folder of a project you need and type the following command
+Open your console / terminal window, go to the root folder of a project you need and type the following command
 
 ```xml
 mvn install
 ```
 
-Showcase is prepared to run with Jetty server. To run it with JSF Mojarra implementation, go to the cloned showcase project (in the `showcase` folder) and type in the console / terminal window
+Showcase is prepared to run with Jetty server. To run it with JSF Mojarra implementation, go to the /showcase subfolder and type in the console / terminal window
 
 ```xml
 mvn jetty:run

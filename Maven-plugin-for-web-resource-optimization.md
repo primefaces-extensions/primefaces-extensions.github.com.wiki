@@ -204,6 +204,7 @@ The plugin is highly configurable. The following table gives an overview about a
 
 |Tag|Type|Default value|Description|
 |-------------|-------------|-------------|-------------|
+|skip|Boolean|false|Skip this plugin if the parameter is true|
 |inputDir|File|${project.build.directory}/webapp|Input directory. Command-line parameter is "inputDir".|
 |compilationLevel|String|SIMPLE_OPTIMIZATIONS|Compilation level. Possible values are: WHITESPACE_ONLY, SIMPLE_OPTIMIZATIONS, ADVANCED_OPTIMIZATIONS. Command-line parameter is "compilationLevel".|
 |warningLevel|String|QUIET|Warning level. Possible values are: QUIET, DEFAULT, VERBOSE. To understand errors and warnings see <a href="https://developers.google.com/closure/compiler/docs/api-ref" rel="nofollow">this reference</a>. Command-line parameter is "warningLevel".|

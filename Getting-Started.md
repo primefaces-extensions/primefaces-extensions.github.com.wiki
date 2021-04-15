@@ -19,7 +19,7 @@ No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Exten
     <dependency>
         <groupId>org.primefaces.extensions</groupId>
         <artifactId>primefaces-extensions</artifactId>
-        <version>8.0.4</version>
+        <version>10.0.0</version>
     </dependency>
     ...
 </dependencies>
@@ -33,12 +33,12 @@ It is also possible to exclude the transitive dependency to the PrimeFaces core 
     <dependency>
         <groupId>org.primefaces.extensions</groupId>
         <artifactId>primefaces-extensions</artifactId>
-        <version>8.0.4</version>
+        <version>10.0.0</version>
     </dependency>
     <dependency>
         <groupId>org.primefaces</groupId>
         <artifactId>primefaces</artifactId>
-        <version>8.0</version>
+        <version>10.0.0</version>
     </dependency>
     ...
 </dependencyManagement>
@@ -52,7 +52,7 @@ If you plan to use CKEditor component, add necessary dependencies to CKEditor's 
 <dependency>
     <groupId>org.primefaces.extensions</groupId>
     <artifactId>resources-ckeditor</artifactId>
-    <version>8.0.4</version>
+    <version>10.0.0</version>
 </dependency>
 ```
 
@@ -83,7 +83,7 @@ For the InputPhone component, the following additional dependencies are required
 <dependency>
     <groupId>com.googlecode.libphonenumber</groupId>
     <artifactId>libphonenumber</artifactId>
-    <version>8.12.1</version>
+    <version>8.12.21</version>
 </dependency>
 ```
 
@@ -147,7 +147,7 @@ mvn jetty:run -Pmyfaces
 This starts Jetty server and the showcase is available under the following URL in a web browser:
 
 ```xml
-http://localhost:8080/primeext-showcase/
+http://localhost:8080/showcase-ext/
 ```
 
 Jetty will continue to run until you stop it with a `<Ctrl+C>` in the console / terminal window where it is running.

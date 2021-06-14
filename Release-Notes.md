@@ -1,3 +1,9 @@
+* **06.14.2021 Release 10.0.2, PrimeFaces Extensions.**
+    * Minor release, built on top of PrimeFaces 10.0.0
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A10.0.2+is%3Aclosed).
+* **05.06.2021 Release 10.0.1, PrimeFaces Extensions.**
+    * Minor release, built on top of PrimeFaces 10.0.0
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions.github.com/issues?q=is%3Aissue+milestone%3A10.0.1+is%3Aclosed).
 * **03.11.2021 Release 10.0.0, PrimeFaces Extensions.**
     * Major release, built on top of PrimeFaces 10.0.0
     * Java 8 required

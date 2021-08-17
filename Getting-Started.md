@@ -122,25 +122,31 @@ New snapshots and releases are uploaded to the [public Sonatype's repository](ht
 
 All available repositories with sub-projects are listed [on the start page](https://github.com/primefaces-extensions). Open your console / terminal window and clone one or many repositories you need with
 
-```xml
+```
 git clone git://github.com/primefaces-extensions/primefaces-extensions.git
 ```
 
 Open your console / terminal window, go to the root folder of a project you need and type the following command
 
-```xml
+```
 mvn install
+```
+
+If the Monaco editor's dependencies have changes, you might need to clear generated files first by running
+
+```
+git clean -xfd
 ```
 
 Showcase is prepared to run with Jetty server. To run it with JSF Mojarra implementation, go to the /showcase subfolder and type in the console / terminal window
 
-```xml
+```
 mvn jetty:run
 ```
 
 To run it with JSF MyFaces implementation, type
 
-```xml
+```
 mvn jetty:run -Pmyfaces
 ```
 

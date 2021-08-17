@@ -132,7 +132,7 @@ Open your console / terminal window, go to the root folder of a project you need
 mvn install
 ```
 
-If the Monaco editor's dependencies have changes, you might need to clear generated files first by running
+If you have built before and the Monaco editor's dependencies have changed, you need to clear generated files first by running
 
 ```
 git clean -xfd

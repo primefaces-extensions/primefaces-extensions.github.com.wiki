@@ -1,3 +1,6 @@
+* **08.19.2021 Release 10.0.4, PrimeFaces Extensions.**
+    * Minor release, built on top of PrimeFaces 10.0.0
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions/issues?q=is%3Aclosed+milestone%3A10.0.4).
 * **08.09.2021 Release 10.0.3, PrimeFaces Extensions.**
     * Minor release, built on top of PrimeFaces 10.0.0
     * New Component: Scaffolding

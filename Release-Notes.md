@@ -16,7 +16,7 @@
     * Java 8 required
     * New Component: CodeScanner
     * New Component: Monaco Editor
-    * New Component: Lightswitch
+    * New Component: LightSwitch
     * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions/issues?q=is%3Aclosed+milestone%3A10.0.0).
 * **07.28.2020 Release 8.0.4, PrimeFaces Extensions.**
     * Minor release, built on top of PrimeFaces 8.0

@@ -1,3 +1,7 @@
+* **08.28.2021 Release 10.0.5, PrimeFaces Extensions.**
+    * Minor release, built on top of PrimeFaces 10.0.0
+    * DocumentViewer upgrade PDF.js library after 4 years to fix Chrome 92 rendering issues
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions/issues?q=is%3Aclosed+milestone%3A10.0.5).
 * **08.19.2021 Release 10.0.4, PrimeFaces Extensions.**
     * Minor release, built on top of PrimeFaces 10.0.0
     * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions/issues?q=is%3Aclosed+milestone%3A10.0.4).

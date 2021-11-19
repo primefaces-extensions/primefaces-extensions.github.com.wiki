@@ -11,4 +11,4 @@
 
 ### Breaking changes
 
-* `ThemeAccentColorResourceHandler` moved to `org.primefaces.extensions.application.ThemeAccentColorResourceHandler`.
+* `ThemeAccentColorResourceHandler` moved to `org.primefaces.extensions.application`.

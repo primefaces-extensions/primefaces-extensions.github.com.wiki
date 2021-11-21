@@ -1,4 +1,4 @@
-## 10.0 -> 11.0
+## 10.0.1+ -> 11.0.0
 
 ### Deprecated
 
@@ -23,7 +23,7 @@
 * `LetterAvatar` (use `p:avatar`).
 * `Social` (no replacement).
 
-## 9.0 -> 10.0
+## 9.0 -> 10.0.0
 
 ### Deprecated
 

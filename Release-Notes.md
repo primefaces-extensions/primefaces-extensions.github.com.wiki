@@ -1,3 +1,6 @@
+* **12.09.2021 Release 11.0.0, PrimeFaces Extensions.**
+    * Major release, built on top of PrimeFaces 11.0.0
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions/issues?q=is%3Aclosed+milestone%3A11.0.0).
 * **10.22.2021 Release 10.0.7, PrimeFaces Extensions.**
     * Minor release, built on top of PrimeFaces 10.0.0
     * Layout backports, DocumentViewer backports

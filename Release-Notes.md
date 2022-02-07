@@ -1,3 +1,9 @@
+* **02.07.2022 Release 11.0.1, PrimeFaces Extensions.**
+    * Minor release, built on top of PrimeFaces 11.0.0
+    * New Component: KeyNote
+    * New Component: Mongo DB LazyDatatable
+    * Monaco Editor 0.32 including Apache FreeMarker language support
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions/issues?q=is%3Aclosed+milestone%3A11.0.1).
 * **12.09.2021 Release 11.0.0, PrimeFaces Extensions.**
     * Major release, built on top of PrimeFaces 11.0.0
     * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions/issues?q=is%3Aclosed+milestone%3A11.0.0).

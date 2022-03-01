@@ -1,3 +1,7 @@
+* **03.01.2022 Release 11.0.2, PrimeFaces Extensions.**
+    * Minor release, built on top of PrimeFaces 11.0.0
+    * Sheet fixes and enhancements
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions/issues?q=is%3Aclosed+milestone%3A11.0.2).
 * **02.07.2022 Release 11.0.1, PrimeFaces Extensions.**
     * Minor release, built on top of PrimeFaces 11.0.0
     * New Component: KeyNote

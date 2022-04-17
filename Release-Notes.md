@@ -1,3 +1,9 @@
+* **04.17.2022 Release 11.0.3, PrimeFaces Extensions.**
+    * Minor release, built on top of PrimeFaces 11.0.0
+    * New Component: CookiePolicy
+    * New Component: ImageZoom
+    * New Component: Localized
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions/issues?q=is%3Aclosed+milestone%3A11.0.3).
 * **03.01.2022 Release 11.0.2, PrimeFaces Extensions.**
     * Minor release, built on top of PrimeFaces 11.0.0
     * Sheet fixes and enhancements

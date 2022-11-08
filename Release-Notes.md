@@ -1,3 +1,6 @@
+* **11.08.2022 Release 12.0.2, PrimeFaces Extensions.**
+    * Major release, built on top of PrimeFaces 12.0.0
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions/issues?q=is%3Aclosed+milestone%3A12.0.2).
 * **10.05.2022 Release 12.0.0, PrimeFaces Extensions.**
     * Major release, built on top of PrimeFaces 12.0.0
     * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions/issues?q=is%3Aclosed+milestone%3A12.0.0).

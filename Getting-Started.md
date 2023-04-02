@@ -19,7 +19,7 @@ No extra repositories are needed to be configured in `pom.xml`. PrimeFaces Exten
     <dependency>
         <groupId>org.primefaces.extensions</groupId>
         <artifactId>primefaces-extensions</artifactId>
-        <version>11.0.0</version>
+        <version>12.0.0</version>
     </dependency>
     ...
 </dependencies>
@@ -33,12 +33,12 @@ It is also possible to exclude the transitive dependency to the PrimeFaces core 
     <dependency>
         <groupId>org.primefaces.extensions</groupId>
         <artifactId>primefaces-extensions</artifactId>
-        <version>11.0.0</version>
+        <version>12.0.0</version>
     </dependency>
     <dependency>
         <groupId>org.primefaces</groupId>
         <artifactId>primefaces</artifactId>
-        <version>11.0.0</version>
+        <version>12.0.0</version>
     </dependency>
     ...
 </dependencyManagement>
@@ -47,36 +47,17 @@ To see current project's dependency tree, execute this Maven command in the proj
 ```
 mvn dependency:tree
 ```
-If you plan to use CKEditor component, add necessary dependencies to CKEditor's resources please.
+If you plan to use MonacoEditor component, add necessary dependencies to MonacoEditor's resources please.
 ```xml
 <dependency>
     <groupId>org.primefaces.extensions</groupId>
-    <artifactId>resources-ckeditor</artifactId>
-    <version>11.0.0</version>
+    <artifactId>resources-monacoeditor</artifactId>
+    <version>12.0.0</version>
 </dependency>
 ```
 
 Such resources are placed in separate JAR files because they are really big and optional. We have decided to keep the core JAR file for PrimeFaces Extensions lightweight.
 
-For the Exporter component, the following additional dependencies are required.Also we need to add few exclusions which are not required for PDF Exporter.  
-
-```xml
-<dependency>
-    <groupId>com.github.librepdf</groupId>
-    <artifactId>openpdf</artifactId>
-    <version>1.3.14</version>
-</dependency>
-<dependency>
-    <groupId>org.apache.poi</groupId>
-    <artifactId>poi</artifactId>
-    <version>4.1.2</version>
-</dependency>
-<dependency>
-    <groupId>org.apache.poi</groupId>
-    <artifactId>poi-ooxml</artifactId>
-    <version>4.1.2</version>
-</dependency>
-```
 For the InputPhone component, the following additional dependencies are required. 
 
 ```xml

@@ -1,3 +1,7 @@
+* **04.06.2023 Release 12.0.6, PrimeFaces Extensions.**
+    * New Component: SunEditor
+    * Major release, built on top of PrimeFaces 12.0.0
+    * [Closed issues](https://github.com/primefaces-extensions/primefaces-extensions/issues?q=is%3Aclosed+milestone%3A12.0.6).
 * **03.17.2023 Release 12.0.5, PrimeFaces Extensions.**
     * CKEDITOR REMOVED for license reasons: https://github.com/primefaces-extensions/primefaces-extensions/issues/1106
     * Major release, built on top of PrimeFaces 12.0.0

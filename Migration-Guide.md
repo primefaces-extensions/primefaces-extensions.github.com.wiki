@@ -2,7 +2,7 @@ The PrimeFaces Extensions migration guide focuses on issues to address when upgr
 
 ## 12.0.4 -> 12.0.5
 
-* `CKEditor` is removed due to legal reasons. Currently there is no alternative other than porting the component to a repository of your own.
+* `CKEditor` is removed due to legal reasons. You probably want to skip this version and migrate to 12.0.6 instead, where we've added `SunEditor` which can be used as a replacement for `CKEditor`.
 
 ## 10.0.x -> 11.0.0
 

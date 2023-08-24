@@ -1,3 +1,10 @@
+## Important!
+
+Releases will be tracked here from now on: https://github.com/primefaces-extensions/primefaces-extensions/releases
+
+
+## Legacy notes...
+
 * **04.06.2023 Release 12.0.6, PrimeFaces Extensions.**
     * New Component: SunEditor
     * Major release, built on top of PrimeFaces 12.0.0

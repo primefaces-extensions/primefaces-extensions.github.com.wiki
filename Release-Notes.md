@@ -1,6 +1,7 @@
 ## Important!
 
-:warning Releases will be tracked here from now on: https://github.com/primefaces-extensions/primefaces-extensions/releases
+> **Warning**
+> Releases will be tracked here from now on: https://github.com/primefaces-extensions/primefaces-extensions/releases
 
 
 ## Legacy notes...

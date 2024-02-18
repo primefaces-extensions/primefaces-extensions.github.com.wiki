@@ -1,10 +1,14 @@
 The PrimeFaces Extensions migration guide focuses on issues to address when upgrading to a newer version of PrimeFaces and PFE. For all changes, please check the [milestones](https://github.com/primefaces-extensions/primefaces-extensions/milestones?state=closed). 
 
-## 12.0.4 -> 12.0.5
+## 13 → 14
+
+* `InputPhone` now decodes values as E.164 format phone numbers. Use `formatOnDisplay="true"` or a converter if you want to show a local or different version in the component.
+
+## 12.0.4 → 12.0.5
 
 * `CKEditor` is removed due to legal reasons. You probably want to skip this version and migrate to 12.0.6 instead, where we've added `SunEditor` which can be used as a replacement for `CKEditor`.
 
-## 10.0.x -> 11.0.0
+## 10.0.x → 11.0.0
 
 ### Deprecated
 
@@ -19,7 +23,7 @@ The PrimeFaces Extensions migration guide focuses on issues to address when upgr
 
 * `ThemeAccentColorResourceHandler` moved to `org.primefaces.extensions.application`.
 
-## 10.0.0 -> 10.0.1
+## 10.0.0 → 10.0.1
 
 ### Removed
 
@@ -29,7 +33,7 @@ The PrimeFaces Extensions migration guide focuses on issues to address when upgr
 * `LetterAvatar` (use `p:avatar`).
 * `Social` (no replacement).
 
-## 9.0 -> 10.0.0
+## 9.0 → 10.0.0
 
 ### Deprecated
 

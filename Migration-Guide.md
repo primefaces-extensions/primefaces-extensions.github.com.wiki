@@ -33,7 +33,7 @@ The PrimeFaces Extensions migration guide focuses on issues to address when upgr
 * `LetterAvatar` (use `p:avatar`).
 * `Social` (no replacement).
 
-## 9.0 → 10.0.0
+## 8.0 → 10.0.0
 
 ### Deprecated
 

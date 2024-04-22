@@ -786,7 +786,7 @@ In the example above we set `warSourceDirectory` for the _maven-war-plugin_ to `
                 <outputFile>
                   ${project.build.directory}/webapp/resources/css/${project.artifactId}.css
                 </outputFile>
-              <aggregation>
+              </aggregation>
             </aggregations>
           </resourcesSet>
           <resourcesSet>
@@ -799,7 +799,7 @@ In the example above we set `warSourceDirectory` for the _maven-war-plugin_ to `
                 <outputFile>
                   ${project.build.directory}/webapp/resources/js/${project.artifactId}.js
                 </outputFile>
-              <aggregation>
+              </aggregation>
             </aggregations>
           </resourcesSet>
         </resourcesSets>
@@ -839,7 +839,7 @@ The third example only shows a configuration part for advanced techniques. You s
     <aggregation>
       <subDirMode>true</subDirMode>
       <removeIncluded>false</removeIncluded>
-    <aggregation>
+    </aggregation>
   </aggregations>
   <resourcesSets>
     <resourcesSet>
@@ -853,7 +853,7 @@ The third example only shows a configuration part for advanced techniques. You s
           <outputFile>
             ${project.build.directory}/webapp/resources/themes/app/${project.artifactId}.css
           </outputFile>
-        <aggregation>
+        </aggregation>
       </aggregations>                
     </resourcesSet>
     <resourcesSet>
@@ -871,7 +871,7 @@ The third example only shows a configuration part for advanced techniques. You s
           <outputFile>
             ${project.build.directory}/webapp/resources/js/app/${project.artifactId}.js
           </outputFile>
-        <aggregation>
+        </aggregation>
       </aggregations>
     </resourcesSet>            
   </resourcesSets>

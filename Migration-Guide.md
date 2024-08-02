@@ -1,5 +1,9 @@
 The PrimeFaces Extensions migration guide focuses on issues to address when upgrading to a newer version of PrimeFaces and PFE. For all changes, please check the [milestones](https://github.com/primefaces-extensions/primefaces-extensions/milestones?state=closed). 
 
+## 14.0.3 → 14.0.4
+
+* `QRCode`: the `mSize, mPosX, mPosY` attributes has been renamed to ` labelSize, labelPosX, labelPosY`
+
 ## 14.0.0 → 14.0.1
 
 * `InputPhone`: the `countrySearch` attribute has been removed, it now defaults to `true`.

@@ -1,5 +1,9 @@
 The PrimeFaces Extensions migration guide focuses on issues to address when upgrading to a newer version of PrimeFaces and PFE. For all changes, please check the [milestones](https://github.com/primefaces-extensions/primefaces-extensions/milestones?state=closed). 
 
+## 15.0.1 → 15.0.2
+
+* `ThemeAccentColorResourceHandler` has been renamed `ThemeModificationResourceHandler`
+
 ## 14.0.3 → 14.0.4
 
 * `QRCode`: the `mSize, mPosX, mPosY` attributes has been renamed to ` labelSize, labelPosX, labelPosY`

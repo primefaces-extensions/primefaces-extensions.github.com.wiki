@@ -224,11 +224,16 @@ Enable it with the `gzip` flag in the plugin `configuration`:
 
 For every minified file, e.g. `timeline.js`, an additional file `timeline.js.gz` (best compression, level 9) is written into the same directory. The minified file itself is kept, so clients without gzip support still get a valid resource.
 
+Since 2.8.1:
+
+* Minified CSS files are gzipped as well (`style.css.gz`). Before 2.8.1 only JavaScript files were gzipped.
+* A `.gz` file is only kept if it is actually smaller than the minified file. Very small files can grow when gzipped because of the ~20 byte gzip header, and their `.gz` is removed.
+
 Current limitations:
 
-* Only JavaScript files are gzipped; CSS files are not.
 * `.gz` files are only created when files are minified in place, i.e. without a `suffix` and without `aggregations`.
 * `gzip` is a global setting of the `configuration` tag and cannot be set per `resourcesSet`.
+* Only the files minified by this plugin are gzipped. To pre-compress other static content (HTML, SVG, ICO, ...) use a dedicated plugin such as <a href="https://github.com/K0zka/maven-contentgzip-plugin">maven-contentgzip-plugin</a>, which can run after this plugin.
 
 <h2 id="polyfills">Polyfills ($jscomp)</h2>
 
@@ -237,7 +242,7 @@ The Closure Compiler injects polyfills when your code uses an API that is newer 
 If your target browsers already support ES2015+, use one of these options:
 
 * Declare the real language level of your code or your target browsers, e.g. `<languageIn>ECMASCRIPT_2015</languageIn>` (or higher) or `<languageOut>ECMASCRIPT_2015</languageOut>` (or higher). This works in all versions.
-* Since 2.7.10, turn polyfill injection off completely:
+* Since 2.8.0, turn polyfill injection off completely:
 
 ```xml
 <configuration>
@@ -270,8 +275,8 @@ The plugin is highly configurable. The following table gives an overview about a
 |languageOut|String|NO_TRANSPILE|Sets what language spec the output javascript should conform to. Options: ECMASCRIPT3,ECMASCRIPT5, ECMASCRIPT5_STRICT, ECMASCRIPT_2015, ECMASCRIPT6_TYPED, ECMASCRIPT_2016,ECMASCRIPT_2017, ECMASCRIPT_2018, ECMASCRIPT_2019, ECMASCRIPT_2020, ECMASCRIPT_2021, ECMASCRIPT_NEXT,ECMASCRIPT_NEXT_IN, STABLE, NO_TRANSPILE|
 |emitUseStrict|boolean|false|Flag whether to add 'use strict' to JS files.|
 |processCommonJSModules|boolean|false|Flag rewrites CommonJS modules so that modules can be concatenated together, by renaming all globals to avoid conflicting with other modules.|
-|gzip|boolean|false|Flag whether minified JavaScript files should additionally be written as gzipped copies (`file.js.gz`) next to the minified files. Available since 2.7.8. See <a href="#gzip">Gzipped output</a> above.|
-|rewritePolyfills|boolean|true|Flag whether the Closure Compiler may inject polyfills (`$jscomp`) for APIs that are newer than the output language. Set to `false` to never inject polyfills. Available since 2.7.10. See <a href="#polyfills">Polyfills</a> above.|
+|gzip|boolean|false|Flag whether minified files should additionally be written as gzipped copies (`file.js.gz`, `file.css.gz`) next to the minified files. A `.gz` is only kept if it is smaller than the minified file. Available since 2.7.8 (JavaScript); CSS and the size check since 2.8.1. See <a href="#gzip">Gzipped output</a> above.|
+|rewritePolyfills|boolean|true|Flag whether the Closure Compiler may inject polyfills (`$jscomp`) for APIs that are newer than the output language. Set to `false` to never inject polyfills. Available since 2.8.0. See <a href="#polyfills">Polyfills</a> above.|
 
 <h3 id="ressettag">ResourcesSet tag</h3>
 

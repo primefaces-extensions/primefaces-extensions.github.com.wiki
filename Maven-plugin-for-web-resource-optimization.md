@@ -5,6 +5,9 @@
   * [Source Maps](#source-maps)
   * [Data URIs](#data-uris)
   * [Plugin setup and simple configuration](#plugin-setup-and-simple-configuration)
+ * [Gzipped output](#gzipped-output)
+ * [Polyfills ($jscomp)](#polyfills-jscomp)
+ * [Externs (ADVANCED_OPTIMIZATIONS)](#externs-advanced_optimizations)
  * [Dive into configuration details](#dive-into-configuration-details)
   * [Configuration tag](#configuration-tag)
   * [ResourcesSet tag](#resourcesset-tag)
@@ -250,6 +253,45 @@ If your target browsers already support ES2015+, use one of these options:
 </configuration>
 ```
 
+<h2 id="externs">Externs (ADVANCED_OPTIMIZATIONS)</h2>
+
+[Externs](https://developers.google.com/closure/compiler/docs/externs-and-exports) tell the Closure Compiler about names defined outside of the compiled code, e.g. browser APIs (`window`, `document`, `String`, ...) or third-party libraries. With `ADVANCED_OPTIMIZATIONS` they are essential: undeclared names cause `JSC_UNDEFINED_VARIABLE` errors, and names that aren't in the externs may be renamed, which breaks calls into libraries.
+
+Since 2.8.1 two options control the externs, matching the `--env` and `--externs` command line flags of the Closure Compiler:
+
+* `environment`: the built-in externs to load. `BROWSER` (default) loads the externs for browser APIs. `CUSTOM` loads no built-in externs, only the files from `externs`. Current Closure Compiler versions have no other environments (the former NodeJS / WebWorker presets were removed); use `CUSTOM` plus your own externs for those.
+* `externs`: additional externs files, added on top of the environment's externs. Relative paths are resolved against the project base directory. A missing file fails the build.
+
+```xml
+<configuration>
+    <compilationLevel>ADVANCED_OPTIMIZATIONS</compilationLevel>
+    <warningLevel>DEFAULT</warningLevel>
+    <environment>BROWSER</environment>
+    <externs>
+        <extern>src/main/externs/mylib.js</extern>
+    </externs>
+</configuration>
+```
+
+An externs file for a library could look like this. Every property that the compiled code uses on the library must be declared, including keys of configuration objects:
+
+```javascript
+/** @externs */
+var myLib = {};
+
+/** @record */
+function MyLibConfig() {}
+/** @type {boolean} */
+MyLibConfig.prototype.debugMode;
+
+/** @param {MyLibConfig} config */
+myLib.init = function (config) {};
+```
+
+Many libraries ship ready-made externs; the Closure Compiler also maintains [contrib externs](https://github.com/google/closure-compiler/tree/master/contrib/externs) for popular libraries such as jQuery.
+
+Note: before 2.8.1 the plugin passed no externs at all, so `ADVANCED_OPTIMIZATIONS` failed with `JSC_UNDEFINED_VARIABLE` errors even for `window` or `String`. Since 2.8.1 the browser externs are loaded by default, which may also make `SIMPLE_OPTIMIZATIONS` output slightly smaller, because the compiler knows the built-ins (e.g. `String(42)` is folded to `"42"`).
+
 <h2 id="cfgdetails">Dive into configuration details</h2>
 
 <h3 id="cfgtag">Configuration tag</h3>
@@ -277,6 +319,8 @@ The plugin is highly configurable. The following table gives an overview about a
 |processCommonJSModules|boolean|false|Flag rewrites CommonJS modules so that modules can be concatenated together, by renaming all globals to avoid conflicting with other modules.|
 |gzip|boolean|false|Flag whether minified files should additionally be written as gzipped copies (`file.js.gz`, `file.css.gz`) next to the minified files. A `.gz` is only kept if it is smaller than the minified file. Available since 2.7.8 (JavaScript); CSS and the size check since 2.8.1. See <a href="#gzip">Gzipped output</a> above.|
 |rewritePolyfills|boolean|true|Flag whether the Closure Compiler may inject polyfills (`$jscomp`) for APIs that are newer than the output language. Set to `false` to never inject polyfills. Available since 2.8.0. See <a href="#polyfills">Polyfills</a> above.|
+|environment|String|BROWSER|Built-in externs passed to the Closure Compiler (equivalent of `--env`). Possible values: BROWSER, CUSTOM (no built-in externs). Available since 2.8.1. See <a href="#externs">Externs</a> above.|
+|externs|File[]|null|Additional externs files for the Closure Compiler (equivalent of `--externs`), e.g. `<externs><extern>src/main/externs/mylib.js</extern></externs>`. Available since 2.8.1. See <a href="#externs">Externs</a> above.|
 
 <h3 id="ressettag">ResourcesSet tag</h3>
 
@@ -968,7 +1012,7 @@ If you use an aggregation tag, you can prepend any other file containing some co
 ```
 <h3 id="advopti">Why does my JavaScript code stop working when I use ADVANCED_OPTIMIZATIONS?</h3>
 
-Using Advanced mode usually requires some preparation and code changes. [Advanced Compilation and Externs](https://developers.google.com/closure/compiler/docs/api-tutorial3) explains how to make sure your code works with `ADVANCED_OPTIMIZATIONS`. You will probably see warnings or errors as well if you use warning levels like `DEFAULT` or `VERBOSE`. The Google Closure Compiler validates JavaScript code. E.g. if you declare a global variable without the keyword `var`, you will see a warning `JSC_UNDEFINED_VARIABLE`. Warning level can be set in the plugin configuration by the tag `warningLevel`.
+Using Advanced mode usually requires some preparation and code changes. [Advanced Compilation and Externs](https://developers.google.com/closure/compiler/docs/api-tutorial3) explains how to make sure your code works with `ADVANCED_OPTIMIZATIONS`. You will probably see warnings or errors as well if you use warning levels like `DEFAULT` or `VERBOSE`. The Google Closure Compiler validates JavaScript code. E.g. if you declare a global variable without the keyword `var`, you will see a warning `JSC_UNDEFINED_VARIABLE`. Warning level can be set in the plugin configuration by the tag `warningLevel`. Names defined outside of your code (browser APIs, third-party libraries) must be declared in externs, see <a href="#externs">Externs</a>.
 
 <h3 id="wrongresult">Are there cases where the optimization fails or produces a wrong result?</h3>
 

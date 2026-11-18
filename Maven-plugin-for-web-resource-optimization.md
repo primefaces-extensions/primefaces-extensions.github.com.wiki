@@ -196,6 +196,40 @@ The source map `timeline.js.map` has the content:
 ```
 If the browser development tools has identified that the source map is available, it will be fetched along with referenced uncompressed source file `timeline.source.js`. The source file appears in the development tools, you can set breakpoint(s) and debug it. Note: the value of the `create` tag can be set to `false` for development and to `true` for release via a Maven property.
 
+<h2 id="gzip">Gzipped output</h2>
+
+Since version 2.7.8 the plugin can produce pre-compressed `.gz` copies of minified JavaScript files, similar to the `<gzip>true</gzip>` option of the yuicompressor-maven-plugin. This is handy for web servers / CDNs which can serve pre-compressed static resources (e.g. nginx `gzip_static on;`, Apache rewrite rules for `.gz` files, Spring `EncodedResourceResolver`, etc.).
+
+Enable it with the `gzip` flag in the plugin `configuration`:
+
+```xml
+<plugin>
+    <groupId>org.primefaces.extensions</groupId>
+    <artifactId>resources-optimizer-maven-plugin</artifactId>
+    <version>2.7.8</version>
+    <executions>
+        <execution>
+            <id>optimize</id>
+            <phase>prepare-package</phase>
+            <goals>
+                <goal>optimize</goal>
+            </goals>
+        </execution>
+    </executions>
+    <configuration>
+        <gzip>true</gzip>
+    </configuration>
+</plugin>
+```
+
+For every minified file, e.g. `timeline.js`, an additional file `timeline.js.gz` (best compression, level 9) is written into the same directory. The minified file itself is kept, so clients without gzip support still get a valid resource.
+
+Current limitations:
+
+* Only JavaScript files are gzipped; CSS files are not.
+* `.gz` files are only created when files are minified in place, i.e. without a `suffix` and without `aggregations`.
+* `gzip` is a global setting of the `configuration` tag and cannot be set per `resourcesSet`.
+
 <h2 id="cfgdetails">Dive into configuration details</h2>
 
 <h3 id="cfgtag">Configuration tag</h3>
@@ -221,6 +255,7 @@ The plugin is highly configurable. The following table gives an overview about a
 |languageOut|String|NO_TRANSPILE|Sets what language spec the output javascript should conform to. Options: ECMASCRIPT3,ECMASCRIPT5, ECMASCRIPT5_STRICT, ECMASCRIPT_2015, ECMASCRIPT6_TYPED, ECMASCRIPT_2016,ECMASCRIPT_2017, ECMASCRIPT_2018, ECMASCRIPT_2019, ECMASCRIPT_2020, ECMASCRIPT_2021, ECMASCRIPT_NEXT,ECMASCRIPT_NEXT_IN, STABLE, NO_TRANSPILE|
 |emitUseStrict|boolean|false|Flag whether to add 'use strict' to JS files.|
 |processCommonJSModules|boolean|false|Flag rewrites CommonJS modules so that modules can be concatenated together, by renaming all globals to avoid conflicting with other modules.|
+|gzip|boolean|false|Flag whether minified JavaScript files should additionally be written as gzipped copies (`file.js.gz`) next to the minified files. Available since 2.7.8. See <a href="#gzip">Gzipped output</a> above.|
 
 <h3 id="ressettag">ResourcesSet tag</h3>
 

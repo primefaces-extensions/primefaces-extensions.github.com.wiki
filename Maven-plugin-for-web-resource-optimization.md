@@ -230,6 +230,21 @@ Current limitations:
 * `.gz` files are only created when files are minified in place, i.e. without a `suffix` and without `aggregations`.
 * `gzip` is a global setting of the `configuration` tag and cannot be set per `resourcesSet`.
 
+<h2 id="polyfills">Polyfills ($jscomp)</h2>
+
+The Closure Compiler injects polyfills when your code uses an API that is newer than the output language. With the default `languageOut` of `NO_TRANSPILE`, the output language equals `languageIn`, whose default is `ECMASCRIPT3`. So if your code uses e.g. `Array.prototype.find` (ES6), roughly 3 KB of `$jscomp` polyfill code is prepended to every optimized file, and the result can be bigger than the original.
+
+If your target browsers already support ES2015+, use one of these options:
+
+* Declare the real language level of your code or your target browsers, e.g. `<languageIn>ECMASCRIPT_2015</languageIn>` (or higher) or `<languageOut>ECMASCRIPT_2015</languageOut>` (or higher). This works in all versions.
+* Since 2.7.10, turn polyfill injection off completely:
+
+```xml
+<configuration>
+    <rewritePolyfills>false</rewritePolyfills>
+</configuration>
+```
+
 <h2 id="cfgdetails">Dive into configuration details</h2>
 
 <h3 id="cfgtag">Configuration tag</h3>
@@ -256,6 +271,7 @@ The plugin is highly configurable. The following table gives an overview about a
 |emitUseStrict|boolean|false|Flag whether to add 'use strict' to JS files.|
 |processCommonJSModules|boolean|false|Flag rewrites CommonJS modules so that modules can be concatenated together, by renaming all globals to avoid conflicting with other modules.|
 |gzip|boolean|false|Flag whether minified JavaScript files should additionally be written as gzipped copies (`file.js.gz`) next to the minified files. Available since 2.7.8. See <a href="#gzip">Gzipped output</a> above.|
+|rewritePolyfills|boolean|true|Flag whether the Closure Compiler may inject polyfills (`$jscomp`) for APIs that are newer than the output language. Set to `false` to never inject polyfills. Available since 2.7.10. See <a href="#polyfills">Polyfills</a> above.|
 
 <h3 id="ressettag">ResourcesSet tag</h3>
 
